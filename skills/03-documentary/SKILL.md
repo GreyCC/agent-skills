@@ -1,7 +1,7 @@
 ---
 name: documentary
 description: >-
-  Unified academic documentary engine for drafting/formatting IEEE Transactions manuscripts (including dual Word printout + two-column IEEE export), syncing revisions with peer reviews and code logs, updating supervisor weekly progress PowerPoint decks, and building low-density first-principles academic talk presentations. Always follows shared/style-dna.md and shared/academic-locks.md, and invokes first-principles-reviewer (gate-documentary.md) after outlining/blueprinting and before building deliverables.
+  Unified academic documentary engine for drafting/formatting IEEE Transactions manuscripts (including dual Word printout + two-column IEEE export), syncing revisions with peer reviews and code logs, updating supervisor weekly progress PowerPoint decks, and building low-density first-principles academic talk presentations. Always follows shared/style-dna.md and shared/academic-locks.md, enforces pure white backgrounds with black text on all PowerPoint slides (never coloured/dark backgrounds with white text), and invokes first-principles-reviewer (gate-documentary.md) after outlining/blueprinting and before building deliverables.
 ---
 
 # 03: Documentary Engine
@@ -13,6 +13,11 @@ Produce clear, professional, evidence-backed academic documents and presentation
 - `shared/style-dna.md` (simple + direct, first principles, real examples, mathematical rigor)
 - `shared/academic-locks.md` (British English, forbidden punctuation/words, evidence integrity)
 - `shared/scholar-style-profile.md` (evolving baseline — update iteratively with the user)
+
+## Non-Negotiable PPT Visual Lock (Applies to ALL Decks)
+
+- **Always White Background + Black Text**: Every slide (including cover, section dividers, quotes, and closing slides) MUST use a pure white background (`#FFFFFF`) with black / near-black text (`#000000` / `#0F172A`). **Never** create dark or coloured slide backgrounds with white text.
+- **First-Sight Visual Architecture**: Follow the clean, modern editorial style (uppercase blue kicker, bold Calibri takeaway title and Calibri body (Calibri everywhere), soft light-tint borderless rounded cards, royal blue `#1D5CE6` and warm amber `#D97706` accents, real visual crops, native charts with right-hand KPI cards, and generous whitespace).
 
 ## Route by Deliverable Type
 
