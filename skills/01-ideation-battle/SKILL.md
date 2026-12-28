@@ -1,12 +1,18 @@
 ---
 name: ideation-battle
 description: >-
-  Explore research ideas divergently, audit seed and extended literature, and run structured adversarial peer-review debates ("battles") with the user to converge on the strongest engineering and experiment plan. Always invokes first-principles-reviewer (gate-ideation.md) before locking research_decision.md. Use when starting a new research project, refining a novel hypothesis, comparing architectural directions, or deciding what to build and test next.
+  Coordinate research goals as CTRL, including project setup, resume, mixed tasks and next steps. Route specialists and file tools internally. Explore research ideas divergently, audit seed and extended literature, and run structured adversarial peer-review debates ("battles") with the user to converge on the strongest engineering and experiment plan. Always invokes first-principles-reviewer (gate-ideation.md) before locking research_decision.md. Use when starting a new research project, refining a novel hypothesis, comparing architectural directions, or deciding what to build and test next.
 ---
 
 # 01: Ideation & Battle
 
 Resolve the physical skill folder first (follow junctions or symlinks). At the repository ancestor containing shared/ and skills/, read shared/playbook.md and shared/evidence.md before research decisions. In flat exports use the embedded policies.
+
+## CTRL entrypoint
+
+For a general goal, project setup, resumption or mixed request, follow the CTRL routing table in shared/playbook.md and the relevant parts of shared/reliability.md. Start with the user's intended outcome. Return one integrated answer. Do not require skill names, re-run ideation for an existing decision, or perform every stage by default. For a single downstream task delegate the work by following its guide directly and skip the ideation loop. For a new direction use the workflow below.
+
+Before locking a direction fill the G1 fields in shared/templates/research_decision.md, including the null, meaningful gain, compute limit, cheapest test, kill criteria and pivot. Load all applicable evaluation protocols.
 
 Turn a seed idea, goal, and optional references into a battle-tested `research_decision.md` ready for `02-experiment-runner`.
 

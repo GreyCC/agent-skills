@@ -62,7 +62,7 @@ def discover_skills() -> list[Path]:
 
 
 BP = REPO_ROOT / "third_party/bestpaper-writing"
-POLICIES = ("playbook", "evidence", "academic-locks", "scholar-style-profile", "style-dna")
+POLICIES = ("reliability", "playbook", "evidence", "academic-locks", "scholar-style-profile", "style-dna")
 
 
 def check_dependencies(errors):
@@ -112,8 +112,18 @@ def validate_repo() -> int:
 
     expected = {"bilingual-response-routing", "match-my-writing-style", "first-principles-reviewer",
                 "ideation-battle", "experiment-runner", "documentary", "bestpaper-writing"}
-    if not expected.issubset(seen_names):
-        errors.append(f"Missing skills: {expected - seen_names.keys()}")
+    if expected != set(seen_names):
+        errors.append(f"Unexpected or missing skills: {expected ^ set(seen_names)}")
+    for folder, names in {
+        "evaluation": ("image-compression", "neural-video-coding", "frequency-representation",
+                       "generative-modelling", "domain-transfer"),
+        "templates": ("AGENTS", "checkpoint", "experiment_decisions", "research_decision",
+                      "research_knowledge", "paper_blueprint"),
+    }.items():
+        for name in names:
+            path = REPO_ROOT / "shared" / folder / (name + ".md")
+            if not path.is_file() or not path.read_text(encoding="utf8").strip():
+                errors.append(f"Missing or empty resource: {path}")
 
     # Check all text files for hardcoded user home paths
     for ext in ("*.md", "*.ps1", "*.sh", "*.py", "*.yml", "*.yaml"):
@@ -150,6 +160,8 @@ def export_flat(out_dir: Path) -> None:
                 parts.append(f"\n\n---\n\n<!-- Inlined reference: {rf.name} -->\n\n" + rf.read_text(encoding="utf-8").rstrip())
         if name not in ("bilingual-response-routing", "match-my-writing-style"):
             sources = [REPO_ROOT / f"shared/{policy}.md" for policy in POLICIES]
+            for folder in ("evaluation", "templates"):
+                sources += sorted((REPO_ROOT / "shared" / folder).glob("*.md"))
             if name == "bestpaper-writing":
                 sources += [BP / f for f in ("LICENSE", "NOTICE.md", "LICENSE-base-skill")]
                 sources += sorted((BP / "references").glob("*.md"))

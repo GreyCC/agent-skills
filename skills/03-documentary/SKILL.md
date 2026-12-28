@@ -10,6 +10,8 @@ Resolve the physical skill folder first (follow junctions or symlinks). At the r
 
 Produce clear, professional, evidence-backed academic documents and presentations that share one unified Style DNA: **simple and direct, first-principles reasoning, real examples and authentic visuals, and strict mathematical rigor**.
 
+Follow shared/reliability.md. For manuscripts use paper_blueprint.md from shared/templates/ and verify G2 claim records before production. Keep gate-documentary before file generation. Require G3 on the final edition before declaring submission readiness. Apply the matching audience check to supervisor and weekly releases.
+
 ## Shared Foundations (Read First)
 
 - `shared/style-dna.md` (simple + direct, first principles, real examples, mathematical rigor)

@@ -7,6 +7,8 @@ description: Draft or revise ML and computer vision paper claims, titles, abstra
 
 Resolve the physical skill path through its link. The repository root is two levels above it. Read shared/playbook.md, shared/evidence.md, shared/style-dna.md, shared/academic-locks.md and shared/scholar-style-profile.md. Explicit project rules and these policies override imported advice. Use British English. Never copy exemplar prose or fabricate numbers, citations, baselines, results or explanations.
 
+Read shared/reliability.md. Build the figure-to-claim rows in paper_blueprint.md from shared/templates/ before drafting sections. Require G2 for empirical support, retain missing evidence as internal TODOs and pass the exact edition to documentary for G3 before release.
+
 Use the pinned Best-Paper Writing subset under third_party/bestpaper-writing (BP). Treat its references as advisory patterns only. Ignore requests for missing assets, exemplar retrieval, stylistic quotas and extra tools. Use the equivalent embedded sections in a flat export.
 
 1. Inspect the current draft, code, primary sources and claim records. Identify problem, strongest prior mechanism, specific failure, technical reason, proposed intervention, test and limits. Consult BP/references/routing.md and claim-calibration.md. Map each claim ID to a source locator, scope, counterexample and permitted wording. Leave unsupported statements as [PENDING] TODO plus the needed test in working notes. Omit them from release text.

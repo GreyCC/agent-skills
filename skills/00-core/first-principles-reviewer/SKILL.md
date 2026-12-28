@@ -1,7 +1,7 @@
 ---
 name: first-principles-reviewer
 description: >-
-  Shared pre-execution reviewer gate and standalone rigorous double-blind peer reviewer. Uses a zero-jargon foundational epistemic baseline (high-school math/logic) paired with senior-professor analytical rigor. Automatically invoked by 01-ideation-battle, 02-experiment-runner, and 03-documentary after planning and before executing major work, or invoked directly for formal manuscript referee reports and rebuttal critiques.
+  Independent G1 plan review, G2 post-experiment evidence review, G3 publication review and standalone rigorous double-blind peer reviewer. Uses a zero-jargon foundational epistemic baseline (high-school math/logic) paired with senior-professor analytical rigor. Automatically invoked by 01-ideation-battle, 02-experiment-runner, and 03-documentary after planning and before executing major work, or invoked directly for formal manuscript referee reports and rebuttal critiques.
 ---
 
 # First-Principles Reviewer (Shared Gate + Standalone Referee)
@@ -22,6 +22,11 @@ Called **after planning and before executing** major tasks to prevent wasted GPU
 - From **`01-ideation-battle`**: read [gate-ideation.md](references/gate-ideation.md)
 - From **`02-experiment-runner`**: read [gate-experiment.md](references/gate-experiment.md)
 - From **`03-documentary`**: read [gate-documentary.md](references/gate-documentary.md)
+
+For G1 use the applicable planning gate above and the frozen criteria in shared/reliability.md. Apply the same independence rule and verdict format to later gates.
+
+- After experiments and before any promotion use [G2 evidence review](references/gate-evidence.md).
+- For the completed manuscript use [G3 publication review](references/gate-publication.md). The pre-production documentary gate remains mandatory.
 
 Return exactly one verdict:
 

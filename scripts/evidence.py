@@ -40,7 +40,66 @@ def handoff(root, record):
         raise ValueError("Config changed")
 
 
+CHECKS = ("baseline", "rate", "checkpoint", "split", "controls", "uncertainty", "selection")
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        result = hashlib.sha256()
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            result.update(chunk)
+        return result.hexdigest()
+
+
+def fingerprint(root, record):
+    """Bind a review to immutable run inputs, raw files and the exact claim."""
+    fields = ("author", "plan", "hypothesis", "prediction", "gate", "config", "config_sha256",
+              "revision", "seed", "split", "run", "log", "metrics", "metric", "claim", "text")
+    data = {key: record[key] for key in fields}
+    for key in ("log", "metrics"):
+        data[key + "_sha256"] = digest(artefact(root, record[key]))
+    return hashlib.sha256(json.dumps(data, sort_keys=True, allow_nan=False).encode()).hexdigest()
+
+
+def independent(record, review):
+    required(review, "reviewer")
+    for key in ("author", "writer"):
+        if key in record and review["reviewer"].strip().casefold() == record[key].strip().casefold():
+            raise ValueError("Independent review required")
+
+
+def evidence_review(root, record):
+    review = record.get("g2")
+    if not isinstance(review, dict):
+        raise ValueError("Missing independent G2 evidence review")
+    independent(record, review)
+    required(review, "rationale")
+    if review["verdict"] != "GO" or review["fingerprint"] != fingerprint(root, record):
+        raise ValueError("Blocked or stale G2")
+    for check in CHECKS:
+        outcome = review["checks"].get(check)
+        if outcome == "PASS":
+            continue
+        if outcome == "NA" and check in ("rate", "checkpoint"):
+            required(review["exceptions"], check)
+            continue
+        raise ValueError(f"G2 unresolved: {check}")
+
+
+def publication_review(root, record):
+    review = record.get("g3")
+    if not isinstance(review, dict):
+        raise ValueError("Missing G3 for the final manuscript")
+    independent(record, review)
+    required(review, "edition", "rationale")
+    if (review["verdict"] != "GO" or review["fingerprint"] != record["g2"]["fingerprint"]
+            or review["edition_sha256"] != digest(artefact(root, review["edition"]))):
+        raise ValueError("Blocked or stale G3")
+    return review["edition"], review["edition_sha256"]
+
+
 def screen(root, records, scope):
+    edition = None
     if not isinstance(records, list) or not records:
         raise ValueError("Expected a non-empty array")
     seen = set()
@@ -60,6 +119,8 @@ def screen(root, records, scope):
         value = json.loads(artefact(root, r["metrics"]).read_text(encoding="utf8"))[r["metric"]]
         if type(value) not in (int, float) or not math.isfinite(value):
             raise ValueError("Invalid metric")
+        if r["status"] == "verified":
+            evidence_review(root, r)
         if scope != "draft":
             a = r["approval"]
             if r["status"] != "verified" or scope != r["scope"] or not isinstance(a, dict):
@@ -69,16 +130,27 @@ def screen(root, records, scope):
             if (a["reviewer"].strip().casefold() in {r[k].strip().casefold() for k in ("author", "writer")}
                     or a["verdict"] != "GO" or any(a[k] != r[k] for k in ("scope", "claim", "run", "text"))):
                 raise ValueError("Independent claim approval required")
+            if scope == "paper":
+                current = publication_review(root, r)
+                if edition and edition != current:
+                    raise ValueError("Mixed paper editions")
+                edition = current
         yield f"{r['claim']} {r['metric']}={value} (metadata only)"
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("ledger", type=Path)
-    parser.add_argument("scope", choices=["draft", "paper", "weekly", "supervisor"])
+    parser.add_argument("scope", choices=["draft", "paper", "weekly", "supervisor", "fingerprint"])
     args = parser.parse_args()
     try:
         ledger = args.ledger.resolve(strict=True)
-        print(*screen(ledger.parent, json.loads(ledger.read_text(encoding="utf8")), args.scope), sep="\n")
+        records = json.loads(ledger.read_text(encoding="utf8"))
+        if args.scope == "fingerprint":
+            for record in records:
+                handoff(ledger.parent, record)
+                print(record["claim"], fingerprint(ledger.parent, record))
+        else:
+            print(*screen(ledger.parent, records, args.scope), sep="\n")
     except (ValueError, KeyError, TypeError, OSError, AttributeError, OverflowError) as error:
         parser.exit(1, f"Blocked: {error}\n")

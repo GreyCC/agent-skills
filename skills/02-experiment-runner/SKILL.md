@@ -10,6 +10,8 @@ Resolve the physical skill folder first (follow junctions or symlinks). At the r
 
 Execute engineering plans from `research_decision.md` (or direct user tasks) cleanly, reproducibly, and honestly.
 
+Follow shared/reliability.md locally and in remote prompts. Freeze G1 kill criteria and all applicable domain protocols before launch. Stop and log a breached limit, never expand a budget automatically. Request independent G2 after results. Pass the decision and evidence IDs to CTRL for research_knowledge.md and checkpoint.md.
+
 ## Dual Operating Modes
 
 1. **Local Execution Mode**: Directly edit code, run smoke tests, execute experiments, monitor logs, and write `experiment_report.md` in the active workspace.

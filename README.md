@@ -1,10 +1,12 @@
 # Agent Skills
 
-A unified, cross-machine research workflow skill library following **Plan C**: three core research pillars backed by one shared pre-execution reviewer gate and a single source of truth for style, academic integrity, and bilingual routing.
+A unified, cross-machine research workflow skill library following **Plan C**: three core research pillars backed by independent planning, evidence and publication reviews and a single source of truth for style, academic integrity, and bilingual routing.
 
-## Research Agent System v2
+## Research Agent System v2.1
 
-Use the [playbook](shared/playbook.md) for assignments and example prompts, the [evidence contract](shared/evidence.md) for resuming a project, and the [migration report](MIGRATION.md) for verification and rollback. Plan → independent gate → execute → verify. Keep the three-line Fast-Pass for minor edits.
+Start with one plain-language goal. CTRL routes skills, reviews and plugins internally. For mixed requests or resumption, the existing `$ideation-battle` skill is the explicit entrypoint. See the [quick start, templates, compatibility and rollback](V2.1.md). No additional skill registration is needed.
+
+Use the [playbook](shared/playbook.md) for assignments and example prompts, the [evidence contract](shared/evidence.md) for resuming a project, and the [migration report](MIGRATION.md) for historical v2 migration details. Plan → independent gate → execute → verify. Keep the three-line Fast-Pass for minor edits.
 
 | Request | Primary owner | Boundary or handoff |
 |---|---|---|
@@ -26,6 +28,7 @@ Run from the repository root with Python 3.10+ (use your interpreter's full path
 ```powershell
 python scripts/validate.py
 python -B scripts/smoke.py
+python -B scripts/regression.py
 ./scripts/install.ps1 -Profile windows -Targets codex -DryRun
 ./scripts/install.ps1 -Profile windows -Targets codex
 ```
@@ -33,6 +36,7 @@ python -B scripts/smoke.py
 ```bash
 python3 scripts/validate.py
 python3 -B scripts/smoke.py
+python3 -B scripts/regression.py
 bash scripts/install.sh --profile linux-research --targets codex,antigravity --dry-run
 bash scripts/install.sh --profile linux-research --targets codex,antigravity
 ```

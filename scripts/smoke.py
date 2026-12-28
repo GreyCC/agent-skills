@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-from evidence import gate, handoff, screen
+from evidence import CHECKS, fingerprint, gate, handoff, screen
 
 ROOT = Path(__file__).resolve().parents[1]
 BP = ROOT / "third_party/bestpaper-writing"
@@ -55,6 +55,8 @@ class Workflow(unittest.TestCase):
         (self.root / "metrics.json").write_text(json.dumps({"toy": 0}))
         self.r.update(status="verified", text="Synthetic only", scope="weekly")
         self.r["approval"] = dict(reviewer="R", verdict="GO", **{k:self.r[k] for k in ("claim","text","scope","run")})
+        self.r["g2"] = dict(reviewer="R", verdict="GO", rationale="Synthetic fixture",
+                            checks=dict.fromkeys(CHECKS, "PASS"), fingerprint=fingerprint(self.root, self.r))
         self.assertTrue(self.check_scope("weekly"))
         self.assertRaises(ValueError, self.check_scope, "paper")
         self.r["approval"]["reviewer"] = "W"

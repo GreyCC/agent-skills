@@ -21,6 +21,8 @@ CTRL keeps evidence.json and checkpoint.md in the project root. Use one record p
   "text": "TODO",
   "status": "pending",
   "scope": "draft",
+  "g2": null,
+  "g3": null,
   "approval": null
 }
 ```
@@ -33,6 +35,14 @@ Store records in a JSON array. Screen a separate candidate array for each releas
 - Bind approval to claim ID, exact wording, run, reviewer and scope (paper, weekly or supervisor). Never reuse weekly approval for paper. Recheck changed text or evidence. Exclude unsupported results from all release copies. Open work may appear as questions or planned tests.
 
 Run `python scripts/evidence.py PROJECT/evidence.json paper` from the skill library to screen empirical records before release. It checks metadata and local inputs only. Independent review must confirm the metric interpretation, source authenticity, all comparisons and the final manuscript. Never infer approval from a successful script.
+
+## Review fields for v2.1
+
+The original gate is G1. For any verified empirical record run python scripts/evidence.py PROJECT/evidence.json fingerprint on a candidate array with real run files. This prints each claim ID and a digest covering the reviewed claim, plan, G1, run metadata and actual log and metric bytes. The config is checked against config_sha256. Use a candidate file beside the master ledger when it also contains unfinished work. A digest never grants approval.
+
+After independent inspection CTRL adds g2 with reviewer, verdict, rationale, fingerprint and checks. Record PASS or FAIL for baseline, rate, checkpoint, split, controls, uncertainty and selection. Only rate and checkpoint can be NA with a specific reason in exceptions under the same key. Missing, mismatched or unresolved checks block promotion. For a paper also add g3 with reviewer, verdict, rationale, fingerprint (same reviewed claim), edition (relative path to the final manuscript or a package of its files) and edition_sha256 (SHA-256 of those bytes). All records in a paper release must reference the same edition. Use separate candidate arrays for separate editions.
+
+Keep approval for exact wording and audience in addition to these fields. Recheck changed evidence, edition or wording. G2 and G3 reviewers must be independent of the author and writer. Verify each reviewer identity and read the actual verdict. The script screens recorded judgements. It does not infer baseline fairness, assess novelty, authenticate records or check claims absent from the array.
 
 ## checkpoint.md template
 
