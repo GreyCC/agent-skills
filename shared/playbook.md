@@ -11,10 +11,10 @@ The main agent acts as CTRL by default under the research section of AGENTS.md. 
 | Initialise or adopt a project | Preview scripts/bootstrap.py PROJECT then apply for requested setup. Read existing AGENTS.md first. Preserve custom rules |
 | Resume or decide what matters next | Reconcile the three memories with artefacts, identify the earliest unmet prerequisite and continue only the requested scope |
 | Develop or challenge an idea | Theory follows ideation-battle, then independent G1 |
-| Implement, compare or hand off | Experiment follows experiment-runner, G1 and G2. Use Spreadsheets for metric workbooks |
-| Assess a result or review a paper | Reviewer follows first-principles-reviewer. Use PDF for inspecting sources and proofs |
+| Implement, compare or hand off | Experiment follows experiment-runner, G1 and G2. Use host spreadsheet tools (Codex Spreadsheets; Antigravity read_file) for metric workbooks |
+| Assess a result or review a paper | Reviewer follows first-principles-reviewer. Use host PDF/literature tools (Codex PDF; Antigravity read_file/scientific-literature) for inspecting sources and proofs |
 | Draft a manuscript or plan figures | Writer follows bestpaper-writing and the figure-first blueprint. Use documentary for production and G3 for release |
-| Supervisor notes, weekly deck or talk | Writer reads documentary and its matching reference before the file plugin. Use Documents for Word and Presentations for slides. For existing weekly decks verify First-Sight styling and unchanged results. Keep each audience separate |
+| Supervisor notes, weekly deck or talk | Writer reads documentary and its matching reference before the file tool. Use host document/presentation tools (Codex Documents/Presentations; Antigravity gdocs/gdrive or local Word/PowerPoint when available). For existing weekly decks verify First-Sight styling and unchanged results. Keep each audience separate |
 
 Use only available and relevant plugins. If a plugin is unavailable, use the documented local fallback or report the specific missing capability. Do not install anything automatically. For mixed goals sequence dependent steps, preserve blocked claims as internal TODOs and return one decision, evidence and next action. Everyday correspondence and language routing remain separate. No extra coordinator process is needed.
 

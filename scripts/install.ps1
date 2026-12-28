@@ -11,7 +11,7 @@ $SkillsRoot = Join-Path $RepoRoot "skills"
 
 $TargetPaths = @{
     "codex"       = Join-Path $env:USERPROFILE ".codex\skills"
-    "antigravity" = Join-Path $env:USERPROFILE ".gemini\antigravity\skills"
+    "antigravity" = Join-Path $env:USERPROFILE ".gemini\config\skills"
     "agents"      = Join-Path $env:USERPROFILE ".agents\skills"
 }
 

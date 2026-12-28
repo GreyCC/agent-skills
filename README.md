@@ -19,7 +19,7 @@ Use the [playbook](shared/playbook.md) for assignments and example prompts, the 
 | Code, ablations, GPU queue, remote prompt | experiment-runner | Flat code, experiment_report.md and experiment_decisions.md |
 | Claim map, sections, figure plans, writing checks | bestpaper-writing | Local adapter for the pinned subset. No production authority |
 | Supervisor review, IEEE dual Word, weekly First-Sight, talks | documentary | Independent blueprint gate, formatting, render checks and audience separation |
-| Office files, PDF inspection and metrics tables | Existing Documents, Presentations, PDF and Spreadsheets plugins | Use available host tools under the corresponding research owner |
+| Office files, PDF inspection and metrics tables | Codex Documents/Presentations/PDF/Spreadsheets; Antigravity read_file/gdocs/gdrive/scientific-literature (or local Word/PowerPoint) | Use available host tools under the corresponding research owner; disclose missing renderers |
 
 There is no extra coordinator skill. Read shared policies from the resolved repository root. Only skills/ contains registered entrypoints. The [dependency manifest](dependencies.json) pins offline files in third_party/. Review upstream changes, compare each selected Git blob, refresh hashes and rerun all checks before updating. No package downloads or hooks during install.
 
@@ -45,7 +45,7 @@ bash scripts/install.sh --profile linux-research --targets codex,antigravity --d
 bash scripts/install.sh --profile linux-research --targets codex,antigravity
 ```
 
-Windows all/windows and Bash all/linux-research include seven skills. Minimal includes the original five core and research skills. Profiles only add missing links. Targets default to codex and antigravity. Choose agents instead of codex for hosts using the shared root. Target paths are ~/.codex/skills, ~/.gemini/antigravity/skills and ~/.agents/skills respectively. Use PowerShell arrays for multiple targets. Inspect any conflicting links or alternate registrations by frontmatter name before installing. The installers preserve existing directories and reject conflicting destinations. Restart the host or open a fresh session to refresh discovery.
+Windows all/windows and Bash all/linux-research include seven skills. Minimal includes the original five core and research skills. Profiles only add missing links. Targets default to codex and antigravity. Choose agents instead of codex for hosts using the shared root. Target paths are ~/.codex/skills, ~/.gemini/config/skills and ~/.agents/skills respectively. Use PowerShell arrays for multiple targets. Inspect any conflicting links or alternate registrations by frontmatter name before installing. The installers preserve existing directories and reject conflicting destinations. Restart the host or open a fresh session to refresh discovery.
 
 `python scripts/validate.py --export-flat dist/flat` generates one Markdown file per skill including local references and relevant shared rules. Keep the reviewer available for major gates. Flat exports omit executable scripts and require manual checks where tools are absent. Review content and licence terms before any external transfer.
 

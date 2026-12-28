@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from controller import update, START, END
+from controller import update, update_antigravity, START, END, AGY_FRONTMATTER
 from research_cli import cli_environment
 
 
@@ -39,6 +39,38 @@ class Controller(unittest.TestCase):
         (self.home / "AGENTS.override.md").touch()
         self.assertRaises(ValueError, update, self.home, True)
         self.assertEqual(self.target.read_bytes(), b"custom")
+
+    def test_antigravity_roundtrip(self):
+        rules_dir = self.home / "rules"
+        rules_dir.mkdir()
+        unrelated = rules_dir / "bilingual-response-routing.md"
+        unrelated.write_bytes(b"---\ntrigger: always_on\n---\n# Keep me\n")
+        target = rules_dir / "research-ctrl.md"
+        self.assertTrue(update_antigravity(self.home).startswith(f"Preview {target}: 0 to "))
+        self.assertFalse(target.exists())
+        update_antigravity(self.home, True)
+        content = target.read_bytes()
+        self.assertTrue(content.startswith(AGY_FRONTMATTER))
+        self.assertEqual(content.count(START), 1)
+        self.assertEqual(content.count(END), 1)
+        self.assertEqual(update_antigravity(self.home, True), "Unchanged")
+        self.assertEqual(unrelated.read_bytes(), b"---\ntrigger: always_on\n---\n# Keep me\n")
+        update_antigravity(self.home, True, True)
+        self.assertFalse(target.exists())
+        self.assertTrue(next(rules_dir.glob("research-ctrl.*.bak")).exists())
+        self.assertEqual(unrelated.read_bytes(), b"---\ntrigger: always_on\n---\n# Keep me\n")
+
+    def test_antigravity_conflicts(self):
+        rules_dir = self.home / "rules"
+        rules_dir.mkdir()
+        target = rules_dir / "research-ctrl.md"
+        target.write_bytes(b"custom unmanaged rule\n")
+        self.assertRaises(ValueError, update_antigravity, self.home, True)
+        self.assertEqual(target.read_bytes(), b"custom unmanaged rule\n")
+        custom = AGY_FRONTMATTER + b"# Extra\n" + START + b"\n" + END + b"\n"
+        target.write_bytes(custom)
+        self.assertRaises(ValueError, update_antigravity, self.home, True, True)
+        self.assertEqual(target.read_bytes(), custom)
 
     def test_launcher(self):
         source = {"CODEX_WINDOWS_REGISTERED_CORE": "1", "CODEX_PERMISSION_PROFILE": "restricted",

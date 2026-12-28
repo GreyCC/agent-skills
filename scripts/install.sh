@@ -28,7 +28,7 @@ esac
 target_path() {
   case "$1" in
     codex) echo "$HOME/.codex/skills" ;;
-    antigravity) echo "$HOME/.gemini/antigravity/skills" ;;
+    antigravity) echo "$HOME/.gemini/config/skills" ;;
     agents) echo "$HOME/.agents/skills" ;;
     *) echo "" ;;
   esac

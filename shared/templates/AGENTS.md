@@ -14,11 +14,11 @@ Before a research decision, read the relevant installed SKILL.md and matching re
 | Mixed goals, resume, hypotheses, prior work | ideation-battle, then only the relevant stages below |
 | Plan approval, implementation, training, budget, GPU or evaluator compatibility | experiment-runner, first-principles-reviewer and its references/gate-experiment.md |
 | Attribution, scientific validity, negative findings or promotion of results | first-principles-reviewer and its references/gate-evidence.md. Include gate-publication.md for final conclusions |
-| Manuscript text | bestpaper-writing, then documentary for production. Use Documents for Word or PDF for inspection |
-| Supervisor notes, weekly reports and academic slides including format-only edits | documentary first. For weekly slides read its references/weekly-report-ppt.md before Presentations. Skip ideation for a direct formatting job |
-| Research metrics workbook | experiment-runner then Spreadsheets |
+| Manuscript text | bestpaper-writing, then documentary for production. Use host document/PDF tools (Codex Documents/PDF; Antigravity gdocs/read_file) for inspection |
+| Supervisor notes, weekly reports and academic slides including format-only edits | documentary first. For weekly slides read its references/weekly-report-ppt.md before host presentation tools (Codex Presentations; local PowerPoint/Word where available). Skip ideation for a direct formatting job |
+| Research metrics workbook | experiment-runner then host spreadsheet tools (Codex Spreadsheets; Antigravity native read_file for inspection) |
 
-A file plugin implements the research owner's brief. For slide work preserve First-Sight, pure white #FFFFFF on every slide including the cover, black #000000 Calibri text and colour only on non-text accents. Edit a copy. Verify unchanged results, slide colours and rendered layout. Formatting an already reviewed deck without any change to claims or structure may use the existing Fast-Pass. New claims and structural revisions require independent review.
+A file plugin or local tool implements the research owner's brief. If a host lacks the corresponding Office rendering tool, disclose the gap instead of assuming success. For slide work preserve First-Sight, pure white #FFFFFF on every slide including the cover, black #000000 Calibri text and colour only on non-text accents. Edit a copy. Verify unchanged results, slide colours and rendered layout. Formatting an already reviewed deck without any change to claims or structure may use the existing Fast-Pass. New claims and structural revisions require independent review.
 
 Apply these safeguards even when a resource cannot be loaded. Disclose unavailable checks. A tool failure never grants approval.
 
