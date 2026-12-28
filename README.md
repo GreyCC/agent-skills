@@ -2,79 +2,43 @@
 
 A unified, cross-machine research workflow skill library following **Plan C**: three core research pillars backed by one shared pre-execution reviewer gate and a single source of truth for style, academic integrity, and bilingual routing.
 
-## Workflow Architecture
+## Research Agent System v2
 
-```text
-00-core/
-  bilingual-response-routing    # English deliverables, Traditional Chinese chat
-  match-my-writing-style        # Everyday correspondence and Workspace tone
-  first-principles-reviewer     # Shared Reviewer Gate (pre-execution + full blind review)
-         │
-         ├──► 01-ideation-battle     # Divergent ideas, literature audit, adversarial battle -> research_decision.md
-         ├──► 02-experiment-runner   # Flat codebase, smoke tests, local runs & remote prompts -> experiment_report.md
-         └──► 03-documentary         # Manuscripts (dual .docx), weekly PPT, academic talk PPT
-```
+Use the [playbook](shared/playbook.md) for assignments and example prompts, the [evidence contract](shared/evidence.md) for resuming a project, and the [migration report](MIGRATION.md) for verification and rollback. Plan → independent gate → execute → verify. Keep the three-line Fast-Pass for minor edits.
 
-Every major step follows **Plan → Shared Reviewer Gate → Execute → Verify**. Minor fixes use a lightweight 3-line Fast-Pass check so velocity stays high.
+| Request | Primary owner | Boundary or handoff |
+|---|---|---|
+| Chat and work language | bilingual-response-routing | Traditional Chinese chat, English deliverables unless directed otherwise |
+| Correspondence | match-my-writing-style | Personal tone only. Avoid a second automatic style pass |
+| Gates and formal referee reports | first-principles-reviewer | Independent GO, REVISE or STOP. No self-approval |
+| Literature, hypotheses, alternatives | ideation-battle | CTRL locks research_decision.md after review |
+| Code, ablations, GPU queue, remote prompt | experiment-runner | Flat code, experiment_report.md and experiment_decisions.md |
+| Claim map, sections, figure plans, writing checks | bestpaper-writing | Local adapter for the pinned subset. No production authority |
+| Supervisor review, IEEE dual Word, weekly First-Sight, talks | documentary | Independent blueprint gate, formatting, render checks and audience separation |
+| Office files, PDF inspection and metrics tables | Existing Documents, Presentations, PDF and Spreadsheets plugins | Use available host tools under the corresponding research owner |
 
-## Repository Structure
+There is no extra coordinator skill. Read shared policies from the resolved repository root. Only skills/ contains registered entrypoints. The [dependency manifest](dependencies.json) pins offline files in third_party/. Review upstream changes, compare each selected Git blob, refresh hashes and rerun all checks before updating. No package downloads or hooks during install.
 
-```text
-agent-skills/
-├── shared/                     # Single source of truth referenced across skills
-│   ├── style-dna.md            # Direct, first-principles, real-example, mathematically rigorous
-│   ├── scholar-style-profile.md # Evolving personal writing baseline (updated iteratively)
-│   └── academic-locks.md       # British English, punctuation, vocabulary, integrity locks
-├── skills/
-│   ├── 00-core/
-│   ├── 01-ideation-battle/
-│   ├── 02-experiment-runner/
-│   └── 03-documentary/
-├── scripts/
-│   ├── install.ps1             # Windows Directory Junction installer
-│   ├── install.sh              # Linux / macOS symlink installer
-│   └── validate.py             # Structural, YAML, path-hygiene validator & flat exporter
-└── .github/workflows/ci.yml    # Automated validation on push / PR
-```
+## Install from this checkout
 
-## Quick Install
-
-### Windows (PowerShell, no admin required)
+Run from the repository root with Python 3.10+ (use your interpreter's full path if necessary). Validate before linking. Keep the checkout in place. Check local changes before updating since links follow the current branch.
 
 ```powershell
-git clone https://github.com/<your-username>/agent-skills.git
-cd agent-skills
-.\scripts\install.ps1 -Profile all
+python scripts/validate.py
+python -B scripts/smoke.py
+./scripts/install.ps1 -Profile windows -Targets codex -DryRun
+./scripts/install.ps1 -Profile windows -Targets codex
 ```
-
-Supported profiles: `all`, `windows`, `minimal`.
-Supported targets auto-detected (or pass `-Targets`): `codex` (`~/.codex/skills`), `antigravity` (`~/.gemini/antigravity/skills`), `agents` (`~/.agents/skills`).
-
-### Linux / macOS
 
 ```bash
-git clone https://github.com/<your-username>/agent-skills.git
-cd agent-skills
-chmod +x scripts/install.sh
-./scripts/install.sh --profile linux-research
+python3 scripts/validate.py
+python3 -B scripts/smoke.py
+bash scripts/install.sh --profile linux-research --targets codex,antigravity --dry-run
+bash scripts/install.sh --profile linux-research --targets codex,antigravity
 ```
 
-On Linux GPU workstations, `--profile linux-research` installs `00-core`, `01-ideation-battle`, and `02-experiment-runner` (plus `03-documentary` without Windows COM dependencies).
+Windows all/windows and Bash all/linux-research include seven skills. Minimal includes the original five core and research skills. Profiles only add missing links. Targets default to codex and antigravity. Choose agents instead of codex for hosts using the shared root. Target paths are ~/.codex/skills, ~/.gemini/antigravity/skills and ~/.agents/skills respectively. Use PowerShell arrays for multiple targets. Inspect any conflicting links or alternate registrations by frontmatter name before installing. The installers preserve existing directories and reject conflicting destinations. Restart the host or open a fresh session to refresh discovery.
 
-### Updating Across Machines
+`python scripts/validate.py --export-flat dist/flat` generates one Markdown file per skill including local references and relevant shared rules. Keep the reviewer available for major gates. Flat exports omit executable scripts and require manual checks where tools are absent. Review content and licence terms before any external transfer.
 
-Because installers create Directory Junctions (Windows) or symlinks (Linux/macOS), every local agent immediately picks up updates after:
-
-```bash
-git pull
-```
-
-### Exporting Single-File Cloud Versions
-
-```bash
-python3 scripts/validate.py --export-flat dist/flat
-```
-
-## License
-
-Private personal research workflow repository.
+Private personal workflow. The included Best-Paper Writing material retains its upstream licences and attribution.

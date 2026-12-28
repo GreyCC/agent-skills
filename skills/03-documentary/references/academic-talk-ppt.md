@@ -4,8 +4,8 @@ Create minimalist, pure-white-background, black-text, low-density academic prese
 
 ## Hard Visual & Colour Locks
 
-- **Always Pure White Background + Black Text (Zero Exceptions)**: Every slide — **including cover slides, section dividers, quote slides, and closing slides** — MUST use a pure white background (`#FFFFFF`) with black / near-black text (`#000000` / `#0F172A`). **Never** use coloured or dark slide backgrounds with white text (`dark=False` always).
-- **Modern Editorial Clarity**: Pair an uppercase royal-blue kicker (`#1D5CE6`), bold `Calibri` takeaway title and `Calibri` body (`Calibri` everywhere), soft light-tint borderless rounded cards (`#F1F5F9` / `#EAF0F8`), and restrained royal-blue (`#1D5CE6`) + warm-amber (`#D97706`) accents. Rotate layouts across consecutive slides (KPI cards, chart + sidebar stats, exact comparison table, 3-panel real visual grid, two-panel comparison, split figure + bullets, 3-card breakdown) so every slide is clear at first sight.
+- **Always Pure White Background + Black Text (Zero Exceptions)**: Every slide — **including cover slides, section dividers, quote slides, and closing slides** — MUST use a pure white background (`#FFFFFF`) with black text (#000000). **Never** use coloured or dark slide backgrounds with white text (`dark=False` always).
+- **Modern Editorial Clarity**: Pair an uppercase black kicker, bold `Calibri` takeaway title and `Calibri` body (`Calibri` everywhere), soft light-tint borderless rounded cards (`#F1F5F9` / `#EAF0F8`), and restrained royal-blue (`#1D5CE6`) + warm-amber (`#D97706`) accents. Rotate layouts across consecutive slides (KPI cards, chart + sidebar stats, exact comparison table, 3-panel real visual grid, two-panel comparison, split figure + bullets, 3-card breakdown) so every slide is clear at first sight.
 
 ## Two-Phase Workflow
 

@@ -22,6 +22,6 @@ Mandatory across all formal manuscripts, reports, captions, tables, and academic
 ## 4. Integrity & Verification Locks
 
 - Never fabricate metrics, citations, volume/page numbers, dataset counts, or completed execution.
-- Use explicit placeholders (`[XX.XX]`, `[Dataset Name]`) for pending results in drafts.
+- Mark all missing evidence [PENDING] TODO with a source request in working drafts. Never invent a number, baseline, citation, result or cause. Never copy exemplar prose. Exclude unresolved claims from supervisor and submission editions.
 - Never write an assumed cause as fact: explain only after presenting data, and label unverified explanations as hypotheses (`we hypothesise`, `this suggests`) with a confirming test.
 - When an ablation proves an alternative setting outperforms the current default on primary metrics, adopt it or document the trade-off explicitly in `experiment_decisions.md`.

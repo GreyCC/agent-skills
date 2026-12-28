@@ -14,3 +14,5 @@ jobs:
         with:
           python-version: "3.11"
       - run: python3 scripts/validate.py
+      - run: python3 scripts/smoke.py
+      - run: bash scripts/install.sh --dry-run --targets codex

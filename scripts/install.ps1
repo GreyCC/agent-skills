@@ -1,7 +1,7 @@
 param(
     [ValidateSet("all", "windows", "minimal")]
     [string]$Profile = "all",
-    [string[]]$Targets = @("codex", "antigravity", "agents"),
+    [string[]]$Targets = @("codex", "antigravity"),
     [switch]$DryRun
 )
 
@@ -36,9 +36,13 @@ function Get-SkillDirs {
             }
         }
     }
+    if ($Profile -ne "minimal") { $found += Get-Item (Join-Path $SkillsRoot "bestpaper-writing") }
     return $found
 }
 
+if (($Targets -contains "codex") -and ($Targets -contains "agents")) {
+    throw "Choose one Codex discovery root, codex or agents."
+}
 $skillDirs = Get-SkillDirs
 Write-Host "Found $($skillDirs.Count) skill(s) for profile '$Profile'."
 
@@ -54,19 +58,22 @@ foreach ($t in $Targets) {
     Write-Host "`nTarget: $t -> $destBase"
     foreach ($sd in $skillDirs) {
         $linkPath = Join-Path $destBase $sd.Name
+        if ($t -in @("codex","agents")) {
+            $other = if ($t -eq "codex") { "agents" } else { "codex" }
+            $aliasPath = Join-Path $TargetPaths[$other] $sd.Name
+            if (Test-Path -LiteralPath $aliasPath) { throw "Duplicate discovery risk at $aliasPath" }
+        }
+        $existing = Get-Item -LiteralPath $linkPath -Force -ErrorAction SilentlyContinue
+        if ($existing) {
+            if ($existing.LinkType -eq "Junction" -and $existing.Target -contains $sd.FullName) {
+                Write-Host "  [KEEP] $linkPath"
+                continue
+            }
+            throw "Conflict at $linkPath. Preserve and inspect it before linking."
+        }
         if ($DryRun) {
             Write-Host "  [DRY-RUN] JUNCTION $linkPath -> $($sd.FullName)"
             continue
-        }
-        if (Test-Path $linkPath) {
-            $existing = Get-Item $linkPath -Force
-            if ($existing.Attributes -band [IO.FileAttributes]::ReparsePoint) {
-                $existing.Delete()
-            } else {
-                $backup = "$linkPath.bak.$(Get-Date -Format 'yyyyMMddHHmmss')"
-                Rename-Item -Path $linkPath -NewName (Split-Path $backup -Leaf)
-                Write-Host "  [BACKUP] Moved existing folder to $backup"
-            }
         }
         New-Item -ItemType Junction -Path $linkPath -Target $sd.FullName | Out-Null
         Write-Host "  [LINKED] $($sd.Name) -> $($sd.FullName)"

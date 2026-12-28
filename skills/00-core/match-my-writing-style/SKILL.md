@@ -11,7 +11,7 @@ Apply the user's natural personal voice to everyday communications (emails, chat
 ## Scope Boundary
 
 - Use **this skill** for personal and day-to-day Workspace communications.
-- Use **`03-documentary`** (and `shared/style-dna.md` + `shared/academic-locks.md`) for academic papers, experiment reports, referee reports, and research slide decks.
+- Route experiment reports to experiment-runner, referee reports to first-principles-reviewer and final documents to **`03-documentary`** (and `shared/style-dna.md` + `shared/academic-locks.md`) for academic papers and research slide decks.
 
 ## Workflow
 

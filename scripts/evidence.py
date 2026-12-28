@@ -1,0 +1,84 @@
+"""Local structural screening only. No scheduler or approval authority."""
+import argparse
+import hashlib
+import json
+import math
+import re
+from pathlib import Path
+
+
+def required(record, *keys):
+    for key in keys:
+        value = record.get(key)
+        if not isinstance(value, str) or not value.strip() or re.search(
+                r"TODO|PENDING|TBD|\[XX", value, re.I):
+            raise ValueError(f"Missing or provisional {key}")
+
+
+def gate(record):
+    required(record, "author", "plan", "hypothesis", "prediction")
+    review = record["gate"]
+    required(review, "reviewer")
+    if (review["plan"] != record["plan"] or review["verdict"] != "GO"
+            or review["reviewer"].strip().casefold() == record["author"].strip().casefold()):
+        raise ValueError("Independent GO required for this plan")
+
+
+def artefact(root, name):
+    path = (root / name).resolve(strict=True)
+    if Path(name).is_absolute() or not path.is_relative_to(root) or not path.is_file() or not path.stat().st_size:
+        raise ValueError(f"Invalid evidence path {name}")
+    return path
+
+
+def handoff(root, record):
+    gate(record)
+    required(record, "config", "revision", "split", "run")
+    if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", record["revision"]) or type(record["seed"]) is not int:
+        raise ValueError("Expected full revision and integer seed")
+    if hashlib.sha256(artefact(root, record["config"]).read_bytes()).hexdigest() != record["config_sha256"]:
+        raise ValueError("Config changed")
+
+
+def screen(root, records, scope):
+    if not isinstance(records, list) or not records:
+        raise ValueError("Expected a non-empty array")
+    seen = set()
+    for r in records:
+        required(r, "claim")
+        if r["claim"] in seen:
+            raise ValueError("Duplicate claim")
+        seen.add(r["claim"])
+        if scope == "draft" and r["status"] != "verified":
+            if r["status"] not in ("pending", "exploratory"):
+                raise ValueError("Unknown status")
+            yield f"{r['claim']} [PENDING] TODO verify source and controls"
+            continue
+        handoff(root, r)
+        required(r, "log", "metrics", "metric", "text")
+        artefact(root, r["log"])
+        value = json.loads(artefact(root, r["metrics"]).read_text(encoding="utf8"))[r["metric"]]
+        if type(value) not in (int, float) or not math.isfinite(value):
+            raise ValueError("Invalid metric")
+        if scope != "draft":
+            a = r["approval"]
+            if r["status"] != "verified" or scope != r["scope"] or not isinstance(a, dict):
+                raise ValueError("No verified release for this audience")
+            required(r, "writer")
+            required(a, "reviewer")
+            if (a["reviewer"].strip().casefold() in {r[k].strip().casefold() for k in ("author", "writer")}
+                    or a["verdict"] != "GO" or any(a[k] != r[k] for k in ("scope", "claim", "run", "text"))):
+                raise ValueError("Independent claim approval required")
+        yield f"{r['claim']} {r['metric']}={value} (metadata only)"
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("ledger", type=Path)
+    parser.add_argument("scope", choices=["draft", "paper", "weekly", "supervisor"])
+    args = parser.parse_args()
+    try:
+        ledger = args.ledger.resolve(strict=True)
+        print(*screen(ledger.parent, json.loads(ledger.read_text(encoding="utf8")), args.scope), sep="\n")
+    except (ValueError, KeyError, TypeError, OSError, AttributeError, OverflowError) as error:
+        parser.exit(1, f"Blocked: {error}\n")

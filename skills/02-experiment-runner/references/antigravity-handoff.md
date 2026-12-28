@@ -24,3 +24,5 @@ Use when generating an execution-ready prompt for **Google Antigravity**, Cline,
 
 - Never write vague conversational prompts. Always give explicit file names, CLI commands, and pass/fail acceptance criteria.
 - For ML / video coding / restoration tasks, require real end-to-end measurements (e.g., real bitstream byte counts, matched compute/parameter budgets, hardware VRAM/FPS) rather than proxy estimates alone.
+
+Include the frozen plan ID, independent GO, config digest, baseline, split manifest, seeds, revision, evidence paths and experiment_decisions.md. Name one scheduler across machines. Require lease and live-job checks, time and VRAM limits, a stop rule and a log handback. Leave GPU execution blocked if approval, smoke success or resource ownership is missing.

@@ -6,6 +6,8 @@ description: >-
 
 # 03: Documentary Engine
 
+Resolve the physical skill folder first (follow junctions or symlinks). At the repository ancestor containing shared/ and skills/, read shared/playbook.md and shared/evidence.md before research decisions. In flat exports use the embedded policies.
+
 Produce clear, professional, evidence-backed academic documents and presentations that share one unified Style DNA: **simple and direct, first-principles reasoning, real examples and authentic visuals, and strict mathematical rigor**.
 
 ## Shared Foundations (Read First)
@@ -16,8 +18,8 @@ Produce clear, professional, evidence-backed academic documents and presentation
 
 ## Non-Negotiable PPT Visual Lock (Applies to ALL Decks)
 
-- **Always White Background + Black Text**: Every slide (including cover, section dividers, quotes, and closing slides) MUST use a pure white background (`#FFFFFF`) with black / near-black text (`#000000` / `#0F172A`). **Never** create dark or coloured slide backgrounds with white text.
-- **First-Sight Visual Architecture**: Follow the clean, modern editorial style (uppercase blue kicker, bold Calibri takeaway title and Calibri body (Calibri everywhere), soft light-tint borderless rounded cards, royal blue `#1D5CE6` and warm amber `#D97706` accents, real visual crops, native charts with right-hand KPI cards, and generous whitespace).
+- **Always White Background + Black Text**: Every slide (including cover, section dividers, quotes, and closing slides) MUST use a pure white background (`#FFFFFF`) with black text (#000000). **Never** create dark or coloured slide backgrounds with white text.
+- **First-Sight Visual Architecture**: Follow the clean, modern editorial style (uppercase black kicker, bold Calibri takeaway title and Calibri body (Calibri everywhere), soft light-tint borderless rounded cards, royal blue `#1D5CE6` and warm amber `#D97706` accents, real visual crops, native charts with right-hand KPI cards, and generous whitespace).
 
 ## Route by Deliverable Type
 
@@ -39,3 +41,5 @@ Load **only** the matching reference guide:
 4. **Build & Verify**:
    - Generate real editable files (`.docx` / `.pptx` / PDF) using Windows Office COM where available, or clean Python (`python-docx` / `python-pptx` / `matplotlib`) fallback on Linux/cloud environments.
    - Run automated text/style/geometry checks and visually inspect rendered PNGs before delivery.
+
+Use bestpaper-writing for scientific story, draft sections and figure plans. Documentary owns the outline gate and release. For supervisor review notes use peer-review-sync.md, map concerns to verified evidence, give decisions and open questions separately and omit unsupported claims. Weekly material cannot authorise paper claims.

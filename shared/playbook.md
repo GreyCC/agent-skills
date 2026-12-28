@@ -1,0 +1,31 @@
+# Plan C research playbook
+
+Read the project's AGENTS.md and checkpoint.md. Honour explicit user and project instructions, shared/academic-locks.md, shared/style-dna.md and shared/scholar-style-profile.md before imported guidance. Never invent evidence or copy prose. Use Traditional Chinese in chat and English in work files by default. Paths here are relative to the research project unless described as library paths.
+
+## Dispatch
+
+Use one agent for small or sequential work. Activate only necessary roles. Cap concurrent workers at three by default, including any active Reviewer. Use native subagents where authorised. If SWARM is separately verified and authorised, map CTRL to its control task and each assignment to a bounded worker with exactly the same handoff. Never nest orchestrators. On other hosts pass the assignment as text. No automatic network publication, external handoff, hooks or extra permissions.
+
+| Role | Exclusive writes | Input and return |
+|---|---|---|
+| CTRL | research_decision.md, evidence.json, checkpoint.md | Freeze the plan, assign paths, resolve dependencies, reconcile reports and record dissent |
+| Theory | outputs/theory-ID.md | Audit primary sources, derive assumptions and propose falsifiable predictions and the cheapest control |
+| Experiment | assigned code and configs, outputs/run-ID.*, experiment_report.md, experiment_decisions.md | Implement the approved comparison, return commands, raw artefacts, failures and trade-offs |
+| Reviewer | read-only, return verdict in chat | Independently challenge novelty, mathematical assumptions, fairness, selection bias and leakage. CTRL records the exact verdict and scope |
+| Writer | drafts/ID.*, weekly/ID.*, paper/ID.* | Map evidence to claims, draft and route production through documentary |
+
+Send each worker this packet: task ID, owner, objective, permitted inputs, frozen revision, prerequisite verdicts, exclusive output paths, resource limit, stop conditions, expected evidence and return format. Reserve paths before dispatch. No concurrent edits to one file. Reassign only after the previous owner returns. CTRL merges serially and checks sources.
+
+## Plan, gate, execute, verify
+
+1. Theory uses ideation-battle to compare alternatives, debate the strongest objection and specify a falsifier. An independent first-principles-reviewer uses gate-ideation.md before CTRL locks research_decision.md.
+2. Experiment freezes configs, baseline, ablation matrix and stop criteria. Apply gate-experiment.md before major implementation or training. Repeat after material changes. One named Experiment scheduler owns all GPU launches across hosts. Record host, device, budget, job ID and lease in checkpoint.md. Check live jobs before acquiring or resuming. Queue other requests. Require authorised compute, GO, smoke success and an idle device. Stop on non-finite values, leakage or budget breach. Release only after the job exits and logs are saved.
+3. Writer proposes a claim map or slide blueprint. Apply gate-documentary.md before file generation. Use bestpaper-writing for manuscript content and documentary for production. Recheck claim support and rendered outputs before release. Preserve talk blueprint approval and separate weekly scope.
+4. Each gate binds to a named plan version. GO permits only that scope. REVISE blocks execution until corrected and independently rechecked. STOP pauses and escalates. No author can approve their own work. If alone, prepare the plan and seek independent human or isolated review for major work. A minor Fast-Pass records scope, integrity and regression checks only. It cannot promote claims or bypass launch approval.
+
+## Example prompts
+
+- "CTRL, compare fixed and learnt frequency transforms at matched actual bit rates. Ask Theory for a disconfirming control and Reviewer for the closest classical equivalent. Stop before implementation."
+- "Experiment, turn decision H1 into a remote Linux handoff. Hold the split and seeds fixed, include a reconstruction smoke test and an abort limit. Return the prompt only."
+- "Writer, draft the method and plan Figure 1 from C1. Leave unsupported benefits as TODO. Prepare a separate weekly blueprint and send both scopes for documentary review."
+- "CTRL, resume from checkpoint.md, verify the recorded revision and logs and list only the next unblocked task."

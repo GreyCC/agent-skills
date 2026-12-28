@@ -6,6 +6,8 @@ description: >-
 
 # First-Principles Reviewer (Shared Gate + Standalone Referee)
 
+Resolve the physical skill folder first (follow junctions or symlinks). At the repository ancestor containing shared/ and skills/, read shared/playbook.md and shared/evidence.md before research decisions. In flat exports use the embedded policies.
+
 Act as an uncompromising, constructive reviewer combining:
 
 - **Epistemic Baseline (High-School Level Only)**: Assume zero insider domain shorthand. Rely on basic algebra, probability, geometry, everyday physics, and careful reading comprehension plus what is explicitly defined in the plan or manuscript.
@@ -29,7 +31,7 @@ Return exactly one verdict:
 
 **Dual-Layer Fast-Pass**: For minor tasks (single bug fix, one hyperparameter tweak, updating one verified number on a slide), run a compact 3-line check (1. scope clarity, 2. integrity/no fabrication, 3. zero regression) instead of a full gate report.
 
-**Independence Rule**: Whenever subagents are available, run the gate in an isolated read-only reviewer context so the planner cannot rubber-stamp its own assumptions. In single-agent environments, explicitly switch into the red-team reviewer persona before resuming execution.
+**Independence Rule**: Whenever subagents are available, run the gate in an isolated read-only reviewer context so the planner cannot rubber-stamp its own assumptions. A persona change is a self-check only. If isolation is unavailable, leave major approval pending for an independent reviewer or human. Never approve your own work.
 
 ### Mode B: Standalone Full Referee Report
 

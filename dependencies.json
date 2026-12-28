@@ -1,0 +1,29 @@
+{
+  "bestpaper-writing": {
+    "url": "https://github.com/gulucaptain/Best-Paper-Writing-Skill",
+    "revision": "f10ba78efb1f9b6c79799acd884e73ef4d4e1145",
+    "licence": "CC-BY-4.0 and MIT (see NOTICE.md)",
+    "layout": "LICENSE from root, remaining files relative to skills/bestpaper-writing",
+    "sha256": {
+      "LICENSE": "2176e7424c4c9617ab0cd4b820b6e385b4bb06c47e2183e209476f9797cc8104",
+      "NOTICE.md": "3e4675d0e072fa8bb7ac5d68be38be16306fd7542e7afcb3913a67dcd811e2ca",
+      "LICENSE-base-skill": "35c09859b7c68b287e3943850006eea0f792a7ecb144c672146c5bbae0e6c09e",
+      "references/corpus/corpus_stats.json": "81c4301c909229ab74cbad3f3a2552ee3ece363c8da2e82cebf02dc417948f38",
+      "scripts/check_draft.py": "87e3bca377315c67e682cfe9594105a097ebb663acee3949ea5fa83532c58b26",
+      "scripts/style_metrics.py": "426d624bbe4204bcfe0470d13df1ea828087a419e48b74da40772e3f08227b33",
+      "scripts/check_figures.py": "b8d1a53df1c7cd40fb0af02a0d7ee6387be0b370c86c6f2bb630584938609301",
+      "references/abstract.md": "f85aca30409c9bb387a5cc205454eb7f75ed83bedcd89354e006b8bdf31aac6f",
+      "references/introduction.md": "8dfdfff1e4cf7a27898b55448600a5fdbe10cec0b586632eba5a61579fe430ad",
+      "references/method.md": "f33b752c5730ba540855b3640b6d46352e87bfdeb5c7da1e4a10011e5b5fa089",
+      "references/experiments.md": "2799bed28d7ee9f9313ded05a79b1847b66808cffbb476c53b156a439d0ccf76",
+      "references/routing.md": "8e6d45f0819ae0978d7253e1021056438645c5f50c443cbb61e736b8202be06f",
+      "references/figures.md": "9dd55537fb30442af969645934ecb07e2b17844c6e89d7590ed2921a807ee4ae",
+      "references/claim-calibration.md": "4fad76adb2b7fdc70a5ad94775ea8b3068c22aebe91dc81df7070c0f5b85c057"
+    }
+  },
+  "swarm": {
+    "url": "https://github.com/flowwweb/swarm",
+    "revision": null,
+    "status": "unavailable, unverified, excluded"
+  }
+}

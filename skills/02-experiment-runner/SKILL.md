@@ -6,6 +6,8 @@ description: >-
 
 # 02: Coding, Engineering & Experiment Runner
 
+Resolve the physical skill folder first (follow junctions or symlinks). At the repository ancestor containing shared/ and skills/, read shared/playbook.md and shared/evidence.md before research decisions. In flat exports use the embedded policies.
+
 Execute engineering plans from `research_decision.md` (or direct user tasks) cleanly, reproducibly, and honestly.
 
 ## Dual Operating Modes
@@ -36,3 +38,5 @@ Read [flat-codespace-spec.md](references/flat-codespace-spec.md). Key invariants
    - Measure real end-to-end metrics (e.g., actual bitstream bytes for coding, PSNR/SSIM/LPIPS/FID/BD-rate, latency/FPS).
 5. **Report Honestly**:
    - Read [experiment-report.md](references/experiment-report.md) and generate `experiment_report.md` plus structured JSON/CSV metrics and PNG visual comparison grids for `03-documentary`.
+
+Record each selection, rejected alternative, trade-off and run ID in experiment_decisions.md. Apply the evidence contract and single GPU scheduler rule to both local and remote execution.

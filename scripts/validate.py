@@ -7,6 +7,8 @@ Optionally export flattened single-file SKILL.md bundles for cloud agent upload.
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import re
 import sys
 from pathlib import Path
@@ -31,10 +33,22 @@ def parse_frontmatter(text: str) -> dict[str, str] | None:
         return None
     block = text[4:end]
     data: dict[str, str] = {}
-    for line in block.splitlines():
-        if ":" in line and not line.startswith((" ", "\t")):
-            key, val = line.split(":", 1)
-            data[key.strip()] = val.strip().strip('"').strip("'")
+    lines = block.splitlines()
+    for index, line in enumerate(lines):
+        if line.startswith((" ", "\t")):
+            continue
+        key, sep, val = line.partition(":")
+        key = key.strip()
+        if not sep or not key or key in data:
+            return None
+        if val.strip() in (">-", ">", "|", "|-"):
+            body = []
+            for part in lines[index+1:]:
+                if not part.startswith(" "):
+                    break
+                body.append(part.strip())
+            val = " ".join(body)
+        data[key] = val.strip().strip('"').strip("'")
     return data
 
 
@@ -47,8 +61,24 @@ def discover_skills() -> list[Path]:
     return found
 
 
+BP = REPO_ROOT / "third_party/bestpaper-writing"
+POLICIES = ("playbook", "evidence", "academic-locks", "scholar-style-profile", "style-dna")
+
+
+def check_dependencies(errors):
+    pin = json.loads((REPO_ROOT / "dependencies.json").read_text(encoding="utf8"))["bestpaper-writing"]
+    files = {f.relative_to(BP).as_posix(): hashlib.sha256(f.read_bytes()).hexdigest()
+             for f in BP.rglob("*") if f.is_file() and "__pycache__" not in f.parts}
+    if not re.fullmatch("[a-f0-9]{40}", pin["revision"]) or files != pin["sha256"] or not files:
+        errors.append("Pinned writing subset differs from dependencies.json")
+    for policy in POLICIES:
+        if not (REPO_ROOT / f"shared/{policy}.md").is_file():
+            errors.append(f"Missing shared policy {policy}")
+
+
 def validate_repo() -> int:
     errors: list[str] = []
+    check_dependencies(errors)
     skills = discover_skills()
     if not skills:
         errors.append("No SKILL.md files found under skills/.")
@@ -79,6 +109,11 @@ def validate_repo() -> int:
             resolved = sd / target
             if not resolved.exists():
                 errors.append(f"{skill_md}: Broken relative link '{target}'.")
+
+    expected = {"bilingual-response-routing", "match-my-writing-style", "first-principles-reviewer",
+                "ideation-battle", "experiment-runner", "documentary", "bestpaper-writing"}
+    if not expected.issubset(seen_names):
+        errors.append(f"Missing skills: {expected - seen_names.keys()}")
 
     # Check all text files for hardcoded user home paths
     for ext in ("*.md", "*.ps1", "*.sh", "*.py", "*.yml", "*.yaml"):
@@ -113,6 +148,16 @@ def export_flat(out_dir: Path) -> None:
         if refs_dir.exists():
             for rf in sorted(refs_dir.glob("*.md")):
                 parts.append(f"\n\n---\n\n<!-- Inlined reference: {rf.name} -->\n\n" + rf.read_text(encoding="utf-8").rstrip())
+        if name not in ("bilingual-response-routing", "match-my-writing-style"):
+            sources = [REPO_ROOT / f"shared/{policy}.md" for policy in POLICIES]
+            if name == "bestpaper-writing":
+                sources += [BP / f for f in ("LICENSE", "NOTICE.md", "LICENSE-base-skill")]
+                sources += sorted((BP / "references").glob("*.md"))
+                pin = json.loads((REPO_ROOT / "dependencies.json").read_text(encoding="utf8"))[name]
+                parts.append(f"Adapted subset from {pin['url']} at {pin['revision']}. Local policies take precedence.")
+            for source in sources:
+                parts.append(f"\n---\n\n## {source.relative_to(REPO_ROOT).as_posix()}\n\n"
+                             + source.read_text(encoding="utf8"))
         dest = out_dir / f"{name}.md"
         dest.write_text("\n".join(parts) + "\n", encoding="utf-8")
         print(f"Exported {dest}")

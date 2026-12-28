@@ -6,6 +6,8 @@ description: >-
 
 # 01: Ideation & Battle
 
+Resolve the physical skill folder first (follow junctions or symlinks). At the repository ancestor containing shared/ and skills/, read shared/playbook.md and shared/evidence.md before research decisions. In flat exports use the embedded policies.
+
 Turn a seed idea, goal, and optional references into a battle-tested `research_decision.md` ready for `02-experiment-runner`.
 
 ## Inputs From User
@@ -28,3 +30,5 @@ Turn a seed idea, goal, and optional references into a battle-tested `research_d
    - Rejected alternatives and why.
    - Prioritised experiment matrix (baselines, ablations, stress tests, abort/success thresholds).
    - Resource envelope and immediate handoff instructions for `02-experiment-runner`.
+
+Include hypothesis ID, predicted direction, falsifier, reviewed plan version and independent verdict in the decision. A proposal has no launch authority.

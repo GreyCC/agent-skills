@@ -3,7 +3,7 @@ set -euo pipefail
 
 PROFILE="linux-research"
 DRY_RUN=0
-TARGETS=("codex" "antigravity" "agents")
+TARGETS=("codex" "antigravity")
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -19,9 +19,9 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 SKILLS_ROOT="$REPO_ROOT/skills"
 
 case "$PROFILE" in
-  all) GROUPS=("00-core" "01-ideation-battle" "02-experiment-runner" "03-documentary") ;;
-  linux-research) GROUPS=("00-core" "01-ideation-battle" "02-experiment-runner" "03-documentary") ;;
-  minimal) GROUPS=("00-core" "01-ideation-battle" "02-experiment-runner") ;;
+  all) SKILL_GROUPS=("00-core" "01-ideation-battle" "02-experiment-runner" "03-documentary") ;;
+  linux-research) SKILL_GROUPS=("00-core" "01-ideation-battle" "02-experiment-runner" "03-documentary") ;;
+  minimal) SKILL_GROUPS=("00-core" "01-ideation-battle" "02-experiment-runner") ;;
   *) echo "Unknown profile: $PROFILE"; exit 1 ;;
 esac
 
@@ -35,7 +35,7 @@ target_path() {
 }
 
 SKILL_DIRS=()
-for grp in "${GROUPS[@]}"; do
+for grp in "${SKILL_GROUPS[@]}"; do
   grp_path="$SKILLS_ROOT/$grp"
   [[ -d "$grp_path" ]] || continue
   if [[ -f "$grp_path/SKILL.md" ]]; then
@@ -47,6 +47,13 @@ for grp in "${GROUPS[@]}"; do
   fi
 done
 
+if [[ "$PROFILE" != minimal ]]; then
+  SKILL_DIRS+=("$SKILLS_ROOT/bestpaper-writing")
+fi
+if [[ " ${TARGETS[*]} " == *" codex "* && " ${TARGETS[*]} " == *" agents "* ]]; then
+  echo "Choose one Codex discovery root" >&2
+  exit 1
+fi
 echo "Found ${#SKILL_DIRS[@]} skill(s) for profile '$PROFILE'."
 
 for t in "${TARGETS[@]}"; do
@@ -58,16 +65,23 @@ for t in "${TARGETS[@]}"; do
   for sd in "${SKILL_DIRS[@]}"; do
     name="$(basename "$sd")"
     link_path="$dest_base/$name"
+    if [[ "$t" == codex || "$t" == agents ]]; then
+      other=agents
+      if [[ "$t" == agents ]]; then other=codex; fi
+      alt="$(target_path "$other")/$name"
+      if [[ -e "$alt" || -L "$alt" ]]; then echo "Duplicate discovery risk at $alt" >&2; exit 1; fi
+    fi
+    if [[ -L "$link_path" && "$link_path" -ef "$sd" ]]; then
+      echo "  [KEEP] $link_path"
+      continue
+    fi
+    if [[ -L "$link_path" || -e "$link_path" ]]; then
+      echo "Conflict at $link_path. Existing content preserved." >&2
+      exit 1
+    fi
     if [[ "$DRY_RUN" -eq 1 ]]; then
       echo "  [DRY-RUN] LN -S $link_path -> $sd"
       continue
-    fi
-    if [[ -L "$link_path" ]]; then
-      rm "$link_path"
-    elif [[ -e "$link_path" ]]; then
-      backup="${link_path}.bak.$(date +%Y%m%d%H%M%S)"
-      mv "$link_path" "$backup"
-      echo "  [BACKUP] Moved existing folder to $backup"
     fi
     ln -s "$sd" "$link_path"
     echo "  [LINKED] $name -> $sd"
