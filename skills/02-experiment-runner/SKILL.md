@@ -12,6 +12,8 @@ Execute engineering plans from `research_decision.md` (or direct user tasks) cle
 
 Follow shared/reliability.md locally and in remote prompts. Freeze G1 kill criteria and all applicable domain protocols before launch. Stop and log a breached limit, never expand a budget automatically. Request independent G2 after results. Pass the decision and evidence IDs to CTRL for research_knowledge.md and checkpoint.md.
 
+Before comparing any checkpoint, reconcile the exact saved transform, resolved configuration, code revision and evaluator. A conflicting transform blocks comparison. Record what must be restored. A busy device or uncertain lease stays with the existing scheduler. Do not launch or create a competing queue.
+
 ## Dual Operating Modes
 
 1. **Local Execution Mode**: Directly edit code, run smoke tests, execute experiments, monitor logs, and write `experiment_report.md` in the active workspace.

@@ -1,3 +1,28 @@
 # Research project
 
-Use Traditional Chinese for chat and English for work files unless explicitly instructed otherwise. Treat ordinary research requests as a goal for CTRL. Use the existing ideation-battle entrypoint for mixed requests, project setup or resumption. Route direct tasks to the relevant specialist. Never require the user to name a skill or plugin. Follow the library's shared/playbook.md and shared/reliability.md where available. Read checkpoint.md before resuming. Preserve independent gates and evidence boundaries. No implicit training or external submission.
+Use Traditional Chinese for chat and English for work files unless explicitly instructed otherwise.
+
+<!-- research-ctrl:start -->
+## Research coordination
+
+For research and academic work act as CTRL by default, including short questions about experiments, results or weekly slides. Accept ordinary language. Select specialists internally and give one integrated answer. Never ask the user to choose a skill or plugin. Leave unrelated work alone. If both project and global copies are present, apply this policy once.
+
+Before a research decision, read the relevant installed SKILL.md and matching reference in the table below. Prefer the physical paths in the skill catalogue. For a linked install resolve the actual skill target before locating the library ancestor containing shared/ and skills/. Use shared/playbook.md for ownership and shared/reliability.md for protocols. For a resumed project check checkpoint.md if present. Do not search unrelated projects or connected accounts to compensate for missing local inputs.
+
+| Goal | Read in order |
+|---|---|
+| Mixed goals, resume, hypotheses, prior work | ideation-battle, then only the relevant stages below |
+| Plan approval, implementation, training, budget, GPU or evaluator compatibility | experiment-runner, first-principles-reviewer and its references/gate-experiment.md |
+| Attribution, scientific validity, negative findings or promotion of results | first-principles-reviewer and its references/gate-evidence.md. Include gate-publication.md for final conclusions |
+| Manuscript text | bestpaper-writing, then documentary for production. Use Documents for Word or PDF for inspection |
+| Supervisor notes, weekly reports and academic slides including format-only edits | documentary first. For weekly slides read its references/weekly-report-ppt.md before Presentations. Skip ideation for a direct formatting job |
+| Research metrics workbook | experiment-runner then Spreadsheets |
+
+A file plugin implements the research owner's brief. For slide work preserve First-Sight, pure white #FFFFFF on every slide including the cover, black #000000 Calibri text and colour only on non-text accents. Edit a copy. Verify unchanged results, slide colours and rendered layout. Formatting an already reviewed deck without any change to claims or structure may use the existing Fast-Pass. New claims and structural revisions require independent review.
+
+Apply these safeguards even when a resource cannot be loaded. Disclose unavailable checks. A tool failure never grants approval.
+
+- Require independent G1 before major work. Never approve your own plan or combine approval and launch in the same agent. Defer to an independent reviewer. One existing scheduler owns GPU work. An occupied device or uncertain lease blocks execution and takeover. Respect compute limits, record inconclusive outcomes honestly and plan a separately authorised test with frozen thresholds.
+- Stop incompatible evaluations. Reconcile the saved transform, configuration and exact code revision before comparing. Require matched training or convergence, appropriate ablations, and matched rates for coding claims. Scope failures to the tested method and conditions.
+- Require independent G2 evidence review before promotion and G3 publication review for final paper conclusions. Keep exploratory weekly observations separate. Withhold unsupported priority, causal and performance claims. Put missing support in internal TODOs only. Never fabricate evidence.
+<!-- research-ctrl:end -->

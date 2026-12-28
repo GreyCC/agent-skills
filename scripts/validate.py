@@ -114,6 +114,11 @@ def validate_repo() -> int:
                 "ideation-battle", "experiment-runner", "documentary", "bestpaper-writing"}
     if expected != set(seen_names):
         errors.append(f"Unexpected or missing skills: {expected ^ set(seen_names)}")
+    policy = REPO_ROOT / "shared/templates/AGENTS.md"
+    if policy.exists():
+        routing = policy.read_text(encoding="utf8")
+        if any(routing.count(f"<!-- research-ctrl:{key} -->") != 1 for key in ("start", "end")):
+            errors.append("Missing or duplicated CTRL section markers")
     for folder, names in {
         "evaluation": ("image-compression", "neural-video-coding", "frequency-representation",
                        "generative-modelling", "domain-transfer"),

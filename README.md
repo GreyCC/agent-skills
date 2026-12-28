@@ -2,9 +2,11 @@
 
 A unified, cross-machine research workflow skill library following **Plan C**: three core research pillars backed by independent planning, evidence and publication reviews and a single source of truth for style, academic integrity, and bilingual routing.
 
-## Research Agent System v2.1
+## Research Agent System v2.2
 
-Start with one plain-language goal. CTRL routes skills, reviews and plugins internally. For mixed requests or resumption, the existing `$ideation-battle` skill is the explicit entrypoint. See the [quick start, templates, compatibility and rollback](V2.1.md). No additional skill registration is needed.
+[Default coordination, Windows CLI and rollback](V2.2.md). Run python scripts/controller.py to preview the managed research policy and add --apply to install it for the current Codex user. The skill installers still manage links only. The project bootstrap uses the same policy for missing AGENTS.md files.
+
+Start with one plain-language goal. CTRL routes skills, reviews and plugins internally. For mixed requests or resumption, the existing `$ideation-battle` skill is the explicit entrypoint. See the [v2.1 templates and earlier migration notes](V2.1.md). No additional skill registration is needed.
 
 Use the [playbook](shared/playbook.md) for assignments and example prompts, the [evidence contract](shared/evidence.md) for resuming a project, and the [migration report](MIGRATION.md) for historical v2 migration details. Plan → independent gate → execute → verify. Keep the three-line Fast-Pass for minor edits.
 
@@ -29,6 +31,7 @@ Run from the repository root with Python 3.10+ (use your interpreter's full path
 python scripts/validate.py
 python -B scripts/smoke.py
 python -B scripts/regression.py
+python -B scripts/test_controller.py
 ./scripts/install.ps1 -Profile windows -Targets codex -DryRun
 ./scripts/install.ps1 -Profile windows -Targets codex
 ```
@@ -37,6 +40,7 @@ python -B scripts/regression.py
 python3 scripts/validate.py
 python3 -B scripts/smoke.py
 python3 -B scripts/regression.py
+python3 -B scripts/test_controller.py
 bash scripts/install.sh --profile linux-research --targets codex,antigravity --dry-run
 bash scripts/install.sh --profile linux-research --targets codex,antigravity
 ```

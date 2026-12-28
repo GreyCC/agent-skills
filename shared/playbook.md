@@ -4,7 +4,7 @@ Read the project's AGENTS.md and checkpoint.md. Honour explicit user and project
 
 ## CTRL routing table
 
-The main agent acts as CTRL. Accept a plain goal or an optional CTRL prefix. The existing ideation-battle skill handles resumption and mixed goals. Direct specialists can start at their own stage. Never bounce the task back to the entrypoint. Read shared/reliability.md for research decisions. Use the physical library root for shared files and scripts. Embedded policies apply in flat exports.
+The main agent acts as CTRL by default under the research section of AGENTS.md. Apply its safeguards even if loading a resource fails. Accept a plain goal or an optional CTRL prefix. The existing ideation-battle skill handles resumption and mixed goals. Direct specialists can start at their own stage. Never bounce the task back to the entrypoint. Read shared/reliability.md for research decisions. Use the physical library root for shared files and scripts. Embedded policies apply in flat exports.
 
 | User goal | Internal route |
 |---|---|
@@ -14,7 +14,7 @@ The main agent acts as CTRL. Accept a plain goal or an optional CTRL prefix. The
 | Implement, compare or hand off | Experiment follows experiment-runner, G1 and G2. Use Spreadsheets for metric workbooks |
 | Assess a result or review a paper | Reviewer follows first-principles-reviewer. Use PDF for inspecting sources and proofs |
 | Draft a manuscript or plan figures | Writer follows bestpaper-writing and the figure-first blueprint. Use documentary for production and G3 for release |
-| Supervisor notes, weekly deck or talk | Writer follows documentary. Use Documents for Word and Presentations for slides. Keep each audience separate |
+| Supervisor notes, weekly deck or talk | Writer reads documentary and its matching reference before the file plugin. Use Documents for Word and Presentations for slides. For existing weekly decks verify First-Sight styling and unchanged results. Keep each audience separate |
 
 Use only available and relevant plugins. If a plugin is unavailable, use the documented local fallback or report the specific missing capability. Do not install anything automatically. For mixed goals sequence dependent steps, preserve blocked claims as internal TODOs and return one decision, evidence and next action. Everyday correspondence and language routing remain separate. No extra coordinator process is needed.
 

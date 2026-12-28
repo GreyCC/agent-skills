@@ -16,4 +16,5 @@ jobs:
       - run: python3 scripts/validate.py
       - run: python3 scripts/smoke.py
       - run: python3 scripts/regression.py
+      - run: python3 scripts/test_controller.py
       - run: bash scripts/install.sh --dry-run --targets codex

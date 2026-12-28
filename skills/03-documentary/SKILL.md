@@ -12,6 +12,8 @@ Produce clear, professional, evidence-backed academic documents and presentation
 
 Follow shared/reliability.md. For manuscripts use paper_blueprint.md from shared/templates/ and verify G2 claim records before production. Keep gate-documentary before file generation. Require G3 on the final edition before declaring submission readiness. Apply the matching audience check to supervisor and weekly releases.
 
+For reviewed weekly decks, read the weekly guide before using Presentations. For a format-only edit with unchanged claims and structure, use the Fast-Pass. Inspect the rendered copy and check every slide including the cover for white canvas, black Calibri text and unchanged results. Never allow plugin defaults to replace the research brief.
+
 ## Shared Foundations (Read First)
 
 - `shared/style-dna.md` (simple + direct, first principles, real examples, mathematical rigor)
