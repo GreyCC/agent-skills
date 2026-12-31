@@ -5,7 +5,7 @@ This file defines the unified communication and presentation philosophy shared a
 ## Core Principles
 
 1. **Simple and Direct, Never Dumbed Down**
-   - State the problem, mechanism, and result plainly in short, active sentences.
+   - State the question, operation and outcome plainly. Use active sentences and connect the reasoning. Keep the author’s intended scope distinct from the example used to teach it.
    - Simplicity means removing filler, jargon shielding, and decorative complexity, **not** sacrificing professional rigor or mathematical depth.
 
 2. **First-Principles Clarity**
@@ -15,10 +15,10 @@ This file defines the unified communication and presentation philosophy shared a
 
 3. **Real Examples and Authentic Visuals First**
    - Anchor abstract operations in concrete real dataset frames, intermediate tensors, and real numerical toy examples (`x = 10`, explicit shapes like `[B, 3, 256, 256]`).
-   - Run real code to generate plots, residual maps, trajectories, and visual walkthroughs. Never substitute generic stock imagery or AI-generated raster flowcharts for real evidence or editable diagrams.
+   - Use verified source outputs or authorised computations for plots, residual maps, trajectories and walkthroughs. For other disciplines use the relevant trace, construction or worked example. Label hypothetical examples and disclose selection. Never substitute generic stock imagery or AI-generated raster flowcharts for real evidence or editable diagrams.
 
 4. **Strict Mathematical Rigor**
-   - Pair every intuitive explanation with exact equations, domains, constraints, units, and boundary conditions.
+   - Where mathematical reasoning matters, pair intuition with exact equations, domains, constraints, units and boundary conditions.
    - Zero symbol overloading across sections or slides.
    - Distinguish exact derivations from learned approximations and empirical hypotheses.
 
