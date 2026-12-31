@@ -8,6 +8,9 @@ Run after divergent proposals are drafted and **before** locking `research_decis
    - Is the claimed limitation supported by evidence from primary sources, or merely an untested condition?
    - Name the strongest existing paper or simpler classical method that threatens the claimed gap.
 2. **Causal Match**
+   - Does the plan address the original question at the right level of generality? Identify any unacknowledged change of objective, proxy, input or constraint.
+   - Independently reconstruct the decisive inference. Check its assumptions, dimensions and limits. Try a counterexample or an equivalent simpler construction. Where does the guarantee end and the empirical prediction begin?
+   - Does the plain-language interpretation preserve the conditions of the derivation? Flag any stronger claim or unsupported step before locking the direction.
    - Does the proposed mechanism directly fix the diagnosed failure mode, or is there a disconnect between problem and fix?
    - Is there a simpler first-principles alternative that achieves most of the benefit?
 3. **Falsifiability**

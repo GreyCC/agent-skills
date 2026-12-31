@@ -1,7 +1,7 @@
 ---
 name: ideation-battle
 description: >-
-  Coordinate research goals as CTRL, including project setup, resume, mixed tasks and next steps. Route specialists and file tools internally. Explore research ideas divergently, audit seed and extended literature, and run structured adversarial peer-review debates ("battles") with the user to converge on the strongest engineering and experiment plan. Always invokes first-principles-reviewer (gate-ideation.md) before locking research_decision.md. Use when starting a new research project, refining a novel hypothesis, comparing architectural directions, or deciding what to build and test next.
+  Coordinate research goals as CTRL, including setup, resume, mixed tasks and next steps. Use for rough ideas, mathematical derivations, checks against the original research question, architectural choices and adversarial comparison of hypotheses. Route specialists internally. Audit literature and require independent first-principles-reviewer review before locking research_decision.md.
 ---
 
 # 01: Ideation & Battle
@@ -14,7 +14,11 @@ For a general goal, project setup, resumption or mixed request, follow the CTRL 
 
 Before locking a direction fill the G1 fields in shared/templates/research_decision.md, including the null, meaningful gain, compute limit, cheapest test, kill criteria and pivot. Load all applicable evaluation protocols.
 
-Turn a seed idea, goal, and optional references into a battle-tested `research_decision.md` ready for `02-experiment-runner`.
+## Working with the researcher
+
+For an idea, a derivation or a question about drift, read [From concept to test](references/concept-to-test.md). Recover the researcher's intended mechanism before generating alternatives. Take responsibility for formalising and challenging it. In a substantive technical answer, open with the derivation and reserve the verdict and plain explanation for the end, unless the user asks for a different format.
+
+For a focused question, resolve that choice and stop. Use the relevant checks below, including source verification for literature claims. Respect discussion-only scope. A full comparison, a decision file and implementation are separate requests. For an open design brief, work through dependent choices in order and complete the requested proposal without waiting for approval at each step.
 
 ## Inputs From User
 
@@ -30,7 +34,8 @@ Turn a seed idea, goal, and optional references into a battle-tested `research_d
 4. **Shared Reviewer Gate (Mandatory Before Locking)**:
    - Call `first-principles-reviewer` with `references/gate-ideation.md` on the leading candidate plan.
    - If verdict is `REVISE` or `STOP`, resolve the blocking issue or re-battle with the user before locking.
-5. **Emit Handoff Artifact**: Write a concise `research_decision.md` containing:
+5. **Emit Handoff Artifact**: When a handoff is in scope, write a concise `research_decision.md` containing:
+   - Original aim, what the proposed change preserves or revises, and a pointer to any separate derivation.
    - Core research question and verified gap (`[PAPER_REPORTED]` vs. `[PENDING]`).
    - Selected architecture/formulation (exact symbols, tensor shapes, domains, edge cases).
    - Rejected alternatives and why.

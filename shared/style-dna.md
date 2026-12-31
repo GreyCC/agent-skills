@@ -9,7 +9,7 @@ This file defines the unified communication and presentation philosophy shared a
    - Simplicity means removing filler, jargon shielding, and decorative complexity, **not** sacrificing professional rigor or mathematical depth.
 
 2. **First-Principles Clarity**
-   - Always explain *why* a method works before naming its components or introducing notation.
+   - In manuscripts, talks and teaching material, motivate the operation before introducing notation. In substantive research discussions, present the derivation or evidence-based argument first, then explain its meaning in plain language. Follow the user's requested format.
    - Assume an intelligent reader without insider shorthand: define every symbol, acronym, and hyperparameter in plain words on or before first use.
    - Never hide behind phrases such as "following standard practice", "naturally", or "obviously".
 
