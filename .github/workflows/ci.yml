@@ -17,4 +17,7 @@ jobs:
       - run: python3 scripts/smoke.py
       - run: python3 scripts/regression.py
       - run: python3 scripts/test_controller.py
-      - run: bash scripts/install.sh --dry-run --targets codex
+      - run: python3 -B scripts/test_engineering.py
+      - run: python3 -B scripts/test_install.py
+      - run: python3 -B scripts/validate.py --export-flat dist/flat
+      - run: bash scripts/install.sh --dry-run --targets codex,gemini,antigravity

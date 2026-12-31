@@ -1,46 +1,23 @@
 ---
 name: experiment-runner
-description: >-
-  Implement clean flat-structured research codebases, run fail-fast smoke tests, launch and monitor experiments, and generate honest structured experiment reports. Supports both Local Execution mode and Remote/Antigravity Agent Prompt handoff mode. Always enforces the flat codespace layout (max 1 subfolder level, runnable entrypoints at root) and calls first-principles-reviewer (gate-experiment.md) after planning and before major coding or GPU runs.
+description: Design, implement, debug, test and integrate research software. Plan, execute, monitor, recover or compare authorised experiments locally or through a bounded handoff. Use for numerical, simulation, data, systems and ML work, including resource limits, evaluator compatibility and reproducibility.
 ---
 
-# 02: Coding, Engineering & Experiment Runner
+# 02. Engineering and experiments
 
-Resolve the physical skill folder first (follow junctions or symlinks). At the repository ancestor containing shared/ and skills/, read shared/playbook.md and shared/evidence.md before research decisions. In flat exports use the embedded policies.
+Resolve links to the physical skill directory. At the ancestor containing shared/ and skills/, read shared/playbook.md, shared/evidence.md and shared/reliability.md. Use embedded policies in flat exports. Keep the author's intended mechanism and approved baseline in view.
 
-Execute engineering plans from `research_decision.md` (or direct user tasks) cleanly, reproducibly, and honestly.
+## Select the action
 
-Follow shared/reliability.md locally and in remote prompts. Freeze G1 kill criteria and all applicable domain protocols before launch. Stop and log a breached limit, never expand a budget automatically. Request independent G2 after results. Pass the decision and evidence IDs to CTRL for research_knowledge.md and checkpoint.md.
+Distinguish inspection, planning, implementation, testing, execution, monitoring and recovery. A prompt request goes to agent-prompt and [experiment handoff](references/antigravity-handoff.md). Supply the requested prompt and stop. A monitoring task cannot restart a job. For working records use project-markdown. Preserve local equivalents. Do not create an entire project scaffold for one fix.
 
-Before comparing any checkpoint, reconcile the exact saved transform, resolved configuration, code revision and evaluator. A conflicting transform blocks comparison. Record what must be restored. A busy device or uncertain lease stays with the existing scheduler. Do not launch or create a competing queue.
+- **Engineering** owns assigned code, interface contracts, tests and the change report. Read [design and integration](references/engineering.md) and [layout](references/flat-codespace-spec.md) for substantive changes. For a failure use [debugging](references/debugging.md). Pass a reviewed implementation with its tests, revision, configuration and unresolved risks to Experiment.
+- **Experiment** owns the protocol, runs, monitoring, evaluation and decisions. Use [staged execution and recovery](references/execution.md) and [experiment reporting](references/experiment-report.md) as relevant. One agent may perform both functions sequentially under the same limits. An independent reviewer evaluates the work. One existing scheduler retains resource control.
 
-## Dual Operating Modes
+## Work in order
 
-1. **Local Execution Mode**: Directly edit code, run smoke tests, execute experiments, monitor logs, and write `experiment_report.md` in the active workspace.
-2. **Handoff Prompt Mode** (for remote Linux GPU / Google Antigravity / Cline / Codex): Read [antigravity-handoff.md](references/antigravity-handoff.md) and emit a self-contained, execution-ready prompt enforcing every guardrail below.
-
-## Mandatory Flat Codespace Rule
-
-Read [flat-codespace-spec.md](references/flat-codespace-spec.md). Key invariants:
-
-- **Maximum 1 subfolder level** (strictly forbid 2+ nested folder levels such as `src/models/blocks/` or `src/engine/runners/`).
-- **Runnable entrypoints always at the repository root**: `main.py`, `train.py` (or `trainer.py`), `validate.py`, `eval.py`, `demo.py`.
-- All variants and ablations controlled via `configs/` flags, never duplicated `train_v2.py` scripts.
-
-## Workflow
-
-1. **Inspect & Plan**: Check workspace layout, hardware (GPU/VRAM), data paths, existing logs, and checkpoints. Draft `implementation_plan.md` and `task.md`.
-2. **Shared Reviewer Gate (Mandatory Before Major Coding or Training)**:
-   - Call `first-principles-reviewer` with `references/gate-experiment.md`.
-   - For minor bug fixes or single config tweaks, run the 3-line Fast-Pass check.
-   - Do not launch full training until the verdict is `GO`.
-3. **Implement & Smoke-Test (Fail-Fast)**:
-   - Verify forward/backward tensor shapes (explicitly documenting `[B,C,T,H,W]` vs `[B,T,C,H,W]`), finite gradients, NaN guard, VRAM footprint, split independence, and 1-to-4 sample overfit sanity check.
-   - Verify `--dry-run`, `--max-steps`, and `--seed` controls.
-4. **Run, Monitor & Profile**:
-   - Record exact CLI command, resolved config, seed, git/code version, checkpoint path, runtime, and peak VRAM.
-   - Measure real end-to-end metrics (e.g., actual bitstream bytes for coding, PSNR/SSIM/LPIPS/FID/BD-rate, latency/FPS).
-5. **Report Honestly**:
-   - Read [experiment-report.md](references/experiment-report.md) and generate `experiment_report.md` plus structured JSON/CSV metrics and PNG visual comparison grids for `03-documentary`.
-
-Record each selection, rejected alternative, trade-off and run ID in experiment_decisions.md. Apply the evidence contract and single GPU scheduler rule to both local and remote execution.
+1. Check the approved question, current code, project rules, strongest relevant working baseline, inputs and revision. Map each important research requirement to an operation and a discriminating test. State what a passing result cannot establish. Use shared/templates/implementation_plan.md for major work and task.md for a live checklist when useful.
+2. Before major implementation or training require independent G1 using first-principles-reviewer/references/gate-experiment.md for this version. Recheck material changes. For a minor local correction use the three-line Fast-Pass covering scope, integrity and regression. This cannot authorise a launch.
+3. Implement the smallest faithful change. Use [test levels](references/testing.md) appropriate to the risk. Check the baseline, changed path and combined system. Separate proposed checks from executed results. Do not claim that a successful smoke test confirms a scientific mechanism.
+4. For an authorised run freeze the applicable protocols, split, evaluator, resolved configuration, exact code revision, limits and stopping rule. Reconcile saved transform, checkpoint and evaluator before any comparison. Conflicts block comparison until corrected. Never start or resume on a busy device, an uncertain lease or an unverified approval. Never create another queue.
+5. Record actual commands, outputs, adverse findings, runtime and resource use. Preserve failed trials. Stop at limits. Request independent G2 before promoting results. Pass evidence and decision IDs to CTRL. Keep reports, reproducible data and meaningful diagnostics proportional to the task.

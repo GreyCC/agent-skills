@@ -1,4 +1,4 @@
-"""Preview, install or remove just the research section of Codex AGENTS.md or Antigravity research-ctrl.md."""
+"""Preview, install or remove the managed research section for Codex, Gemini CLI or Antigravity."""
 import argparse
 import os
 from pathlib import Path
@@ -32,9 +32,9 @@ def _atomic_write(target, original, new, parent_dir):
         temp.unlink(missing_ok=True)
 
 
-def update(home, apply=False, remove=False):
-    target = home / "AGENTS.md"
-    if target.is_symlink() or (home / "AGENTS.override.md").exists():
+def update(home, apply=False, remove=False, *, gemini=False):
+    target = home / ("GEMINI.md" if gemini else "AGENTS.md")
+    if target.is_symlink() or (not gemini and (home / "AGENTS.override.md").exists()):
         raise ValueError("Inspect linked or overridden global instructions first")
     original = target.read_bytes() if target.exists() else b""
     original.decode("utf8")
@@ -58,7 +58,7 @@ def update(home, apply=False, remove=False):
     if not apply:
         return f"Preview {target}: {len(original)} to {len(new)} bytes"
     if not home.is_dir():
-        raise ValueError("Codex home must already exist")
+        raise ValueError("Host home must already exist")
     _atomic_write(target, original, new, home)
     return f"Updated {target}"
 
@@ -115,13 +115,15 @@ def update_antigravity(home, apply=False, remove=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--host", choices=("codex", "antigravity"), default="codex")
+    parser.add_argument("--host", choices=("codex", "antigravity", "gemini"), default="codex")
     parser.add_argument("--apply", action="store_true")
     parser.add_argument("--remove", action="store_true")
     args = parser.parse_args()
     if args.host == "antigravity":
         home = Path(os.environ.get("ANTIGRAVITY_CONFIG_HOME") or Path.home() / ".gemini/config")
         print(update_antigravity(home, args.apply, args.remove))
+    elif args.host == "gemini":
+        print(update(Path.home() / ".gemini", args.apply, args.remove, gemini=True))
     else:
         home = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
         print(update(home, args.apply, args.remove))

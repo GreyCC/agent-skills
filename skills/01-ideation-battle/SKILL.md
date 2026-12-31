@@ -10,7 +10,7 @@ Resolve the physical skill folder first (follow junctions or symlinks). At the r
 
 ## CTRL entrypoint
 
-For a general goal, project setup, resumption or mixed request, follow the CTRL routing table in shared/playbook.md and the relevant parts of shared/reliability.md. Start with the user's intended outcome. Return one integrated answer. Do not require skill names, re-run ideation for an existing decision, or perform every stage by default. For a single downstream task delegate the work by following its guide directly and skip the ideation loop. For a new direction use the workflow below.
+For a general goal, project setup, resumption or mixed request, follow the CTRL routing table in shared/playbook.md and the relevant parts of shared/reliability.md. Start with the user's intended outcome. Return one integrated answer. Do not require skill names, re-run ideation for an existing decision, or perform every stage by default. For a single downstream task delegate the work by following its guide directly and skip the ideation loop. For prompt-only requests follow agent-prompt and stop after the requested transfer. For checkpoint or project record work follow project-markdown. For a new direction use the workflow below.
 
 Before locking a direction fill the G1 fields in shared/templates/research_decision.md, including the null, meaningful gain, compute limit, cheapest test, kill criteria and pivot. Load all applicable evaluation protocols.
 
@@ -42,4 +42,4 @@ For a focused question, resolve that choice and stop. Use the relevant checks be
    - Prioritised experiment matrix (baselines, ablations, stress tests, abort/success thresholds).
    - Resource envelope and immediate handoff instructions for `02-experiment-runner`.
 
-Include hypothesis ID, predicted direction, falsifier, reviewed plan version and independent verdict in the decision. A proposal has no launch authority.
+Include hypothesis ID, predicted direction, falsifier, reviewed plan version and independent verdict in the decision. For implementation handoff, carry the original aim, fixed assumptions, requirement IDs and failure controls into the engineering plan. Keep a diagnostic separate from the primary test. A proposal has no launch authority.

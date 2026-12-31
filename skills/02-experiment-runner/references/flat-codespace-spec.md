@@ -1,43 +1,9 @@
-# Flat Codespace Specification (Mandatory)
+# Flat by default, modular when necessary
 
-Keep research codebases minimal, readable, and easy to navigate at a glance.
+Preserve a working package, documented commands, interfaces, tests and build conventions. Never move a project solely to satisfy a folder depth guideline. Keep generated artefacts, third-party code, data and run histories separate from source layout decisions.
 
-## Hard Layout Rules
-
-1. **Runnable Entrypoints Always at Root**:
-   Put every script a user launches directly in the top-level directory:
-   - `main.py` (unified CLI dispatcher, optional if scripts are standalone)
-   - `train.py` or `trainer.py`
-   - `validate.py` / `eval.py`
-   - `demo.py`
-2. **Maximum 1 Subfolder Level**:
-   Never create folders 2 or more levels deep inside source code (e.g., **forbidden**: `src/models/layers/`, `code/engine/utils/`, `experiments/run1/configs/`).
-
-## Recommended Template
-
-```text
-project-root/
-├── README.md
-├── implementation_plan.md
-├── task.md
-├── experiment_decisions.md
-├── main.py                # Unified entrypoint (optional)
-├── trainer.py             # Training loop & checkpointing
-├── validate.py            # Validation & ablation runner
-├── demo.py                # Single-sample / qualitative visual demo
-├── configs/               # YAML/JSON configs for all variants & ablations
-├── models/                # Network architectures & losses (flat .py files)
-├── data/                  # Dataset loaders & split checks (flat .py files)
-├── utils/                 # Metrics, visualisation, profiling, seeds (flat .py files)
-├── tests/                 # Fast CPU/GPU smoke tests (flat .py files)
-└── outputs/               # Generated logs, JSON/CSV metrics, PNG grids, checkpoints
-```
-
-For very small prototypes (< 8 files), keep all `.py` files directly in `project-root/` with only `configs/` and `outputs/`.
-
-## Code Hygiene Rules
-
-- Use YAML/JSON config flags for ablations; never copy-paste `trainer_v2_final.py`.
-- Keep modules focused and readable (prefer under ~350 lines per file where practical).
-- Add explicit tensor shape comments at forward-pass boundaries and nontrivial ops.
-- Support `--dry-run`, `--max-steps`, `--seed`, and `--config` on training and evaluation scripts.
+- In a new small prototype keep the entry point, core operation, evaluation and focused tests easy to find. A single script can be sufficient.
+- For several independent components group by responsibility such as data, model, solver, metrics, configs and tests. Add a subpackage when it isolates a stable interface or removes a concrete navigation problem. Explain the benefit in the plan. Avoid both giant utility modules and layers that merely forward arguments.
+- Use the existing launcher, package command or a short root entry point. List the working directory and minimal command. Do not invent training entry points for a library or non-learning task.
+- Express variants through explicit configuration and shared implementations. Avoid copied scripts per variant. Document defaults, resolved values, units and overrides. Reject incompatible settings early. Support bounded dry runs and seeds where relevant, using equivalent controls in the existing framework.
+- Prefer names describing operation and units, focused functions and minimal dependencies. Comment why a non-obvious restriction or conversion is necessary. Keep important state explicit. Keep a regression test for the old baseline.

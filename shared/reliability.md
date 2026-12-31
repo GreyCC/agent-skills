@@ -2,7 +2,7 @@
 
 ## Resume and remember
 
-CTRL reads AGENTS.md, checkpoint.md, relevant experiment_decisions.md entries and research_knowledge.md before a new plan. Verify the revision, split, checkpoint compatibility, configs, logs and live jobs against the evidence ledger. If stale, mark affected work pending and recover the last consistent decision. Do not delete history. Only initialise missing files when project setup is requested.
+CTRL reads AGENTS.md, checkpoint.md, relevant experiment_decisions.md entries and research_knowledge.md before a new plan. Verify the revision, split, checkpoint compatibility, configs, logs and live jobs against the evidence ledger. If stale, mark affected work pending and recover the last consistent decision. Do not delete history. Only initialise missing files when project setup is requested. For on-demand records use project-markdown. For standalone assignments consult agent-prompt. Respect any prompt-only or discussion-only boundary.
 
 - Working memory in checkpoint.md is a short, replaceable snapshot. Refresh after each handoff, gate or interruption. Record next owner and one unblocked action.
 - Decision memory in experiment_decisions.md is append-only. Experiment records what changed, rejected alternatives, budget consumed, stop or pivot reason and gate references. CTRL links the entry from the checkpoint.
@@ -23,6 +23,10 @@ Choose every applicable file from shared/evaluation/ by task and mechanism. Reco
 | Domain mapping | domain-transfer.md |
 
 Keep both existing G1 reviews: gate-ideation before locking a direction and gate-experiment before major implementation or training. For a direct experiment request use the experiment gate with explicit hypothesis and controls. Run the cheapest authorised test first. Compare results at each planned interim check. Stop on a hard limit, invalid input, leakage or invalid numerics. Do not silently extend the budget. Record outcome and return to CTRL.
+
+## Transfers and recovery
+
+Use the scope, version, input bindings and current resource checks in shared/evidence.md. Preserve the working code path and baseline until the combined changes pass appropriate tests. Distinguish implementation from execution, and monitoring from recovery. After an interruption verify saved state, budget consumed, actual jobs and ownership again. No automatic restart or resource extension. A controlled small test may fail without disproving the research idea.
 
 ## G2 and G3
 

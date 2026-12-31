@@ -72,6 +72,25 @@ class Controller(unittest.TestCase):
         self.assertRaises(ValueError, update_antigravity, self.home, True, True)
         self.assertEqual(target.read_bytes(), custom)
 
+    def test_gemini_roundtrip(self):
+        target = self.home / "GEMINI.md"
+        original = b"# Retain project conventions\n"
+        target.write_bytes(original)
+        self.assertTrue(update(self.home, gemini=True).startswith("Preview"))
+        self.assertEqual(target.read_bytes(), original)
+        update(self.home, True, gemini=True)
+        self.assertEqual(update(self.home, True, gemini=True), "Unchanged")
+        self.assertFalse(self.target.exists())
+        self.assertEqual(target.read_bytes().count(START), 1)
+        update(self.home, True, True, gemini=True)
+        self.assertEqual(target.read_bytes(), original)
+
+    def test_gemini_conflict(self):
+        target = self.home / "GEMINI.md"
+        target.write_bytes(END + START)
+        self.assertRaises(ValueError, update, self.home, True, gemini=True)
+        self.assertEqual(target.read_bytes(), END + START)
+
     def test_launcher(self):
         source = {"CODEX_WINDOWS_REGISTERED_CORE": "1", "CODEX_PERMISSION_PROFILE": "restricted",
                   "CODEX_SANDBOX_NETWORK_DISABLED": "1", "PATH": "test"}

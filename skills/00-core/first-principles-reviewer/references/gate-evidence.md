@@ -1,6 +1,6 @@
 # G2 | Independent evidence review
 
-Review raw artefacts without editing them. Identify the plan, author, run, revision, config digest, seeds, split and protocol. Reject self-approval and stale evidence.
+Review raw artefacts without editing them. Identify the plan, author, run, revision, config digest, seeds, split and protocol. Reject self-approval and stale evidence. For new comparisons check bound inputs with --strict, inspect resolved code and manifest payloads, and reject a mismatched checkpoint, transform or evaluator. Legacy metadata alone cannot establish compatibility.
 
 1. Reconstruct primary metrics from raw logs and compare with the ledger. Inspect failed seeds, checkpoint compatibility, validation choices, test reuse and the complete planned matrix.
 2. Apply each selected evaluation protocol. Challenge baseline convergence, data, parameter and compute budgets, simpler controls, ablations, selection bias and uncertainty. Check whether a claimed mechanism follows from the interventions.

@@ -9,9 +9,12 @@ $ErrorActionPreference = "Stop"
 $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $SkillsRoot = Join-Path $RepoRoot "skills"
 
+$CodexHome = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $env:USERPROFILE ".codex" }
+$AntigravityHome = if ($env:ANTIGRAVITY_CONFIG_HOME) { $env:ANTIGRAVITY_CONFIG_HOME } else { Join-Path $env:USERPROFILE ".gemini\config" }
 $TargetPaths = @{
-    "codex"       = Join-Path $env:USERPROFILE ".codex\skills"
-    "antigravity" = Join-Path $env:USERPROFILE ".gemini\config\skills"
+    "codex"       = Join-Path $CodexHome "skills"
+    "antigravity" = Join-Path $AntigravityHome "skills"
+    "gemini"      = Join-Path $env:USERPROFILE ".gemini\skills"
     "agents"      = Join-Path $env:USERPROFILE ".agents\skills"
 }
 
@@ -37,47 +40,59 @@ function Get-SkillDirs {
         }
     }
     if ($Profile -ne "minimal") { $found += Get-Item (Join-Path $SkillsRoot "bestpaper-writing") }
+    foreach ($name in "agent-prompt", "project-markdown") {
+        $found += Get-Item -LiteralPath (Join-Path $SkillsRoot $name)
+    }
     return $found
 }
 
-if (($Targets -contains "codex") -and ($Targets -contains "agents")) {
-    throw "Choose one Codex discovery root, codex or agents."
+$Targets = @($Targets | Select-Object -Unique)
+if ("agents" -in $Targets -and ($Targets | Where-Object { $_ -ne "agents" })) {
+    throw "Choose a shared agents root or dedicated host roots."
 }
 $skillDirs = Get-SkillDirs
+$expected = if ($Profile -eq "minimal") { 7 } else { 9 }
+if ($skillDirs.Count -ne $expected) { throw "Incomplete profile $Profile" }
 Write-Host "Found $($skillDirs.Count) skill(s) for profile '$Profile'."
 
-foreach ($t in $Targets) {
-    if (-not $TargetPaths.ContainsKey($t)) {
-        Write-Warning "Unknown target '$t', skipping."
-        continue
-    }
+# Preflight the whole request before creating anything.
+$plan = foreach ($t in $Targets) {
+    if (!$TargetPaths.ContainsKey($t)) { throw "Unknown target $t" }
     $destBase = $TargetPaths[$t]
-    if (-not $DryRun -and -not (Test-Path $destBase)) {
-        New-Item -ItemType Directory -Path $destBase -Force | Out-Null
+    if ((Test-Path -LiteralPath $destBase) -and !(Test-Path -LiteralPath $destBase -PathType Container)) {
+        throw "Invalid root at $destBase"
     }
-    Write-Host "`nTarget: $t -> $destBase"
     foreach ($sd in $skillDirs) {
+        if (!(Test-Path -LiteralPath (Join-Path $sd.FullName "SKILL.md") -PathType Leaf)) {
+            throw "Missing SKILL.md in $sd"
+        }
         $linkPath = Join-Path $destBase $sd.Name
-        if ($t -in @("codex","agents")) {
-            $other = if ($t -eq "codex") { "agents" } else { "codex" }
+        $aliases = if ($t -eq "agents") { @("codex","gemini","antigravity") } else { @("agents") }
+        foreach ($other in $aliases) {
             $aliasPath = Join-Path $TargetPaths[$other] $sd.Name
-            if (Test-Path -LiteralPath $aliasPath) { throw "Duplicate discovery risk at $aliasPath" }
+            if (Get-Item -LiteralPath $aliasPath -Force -ErrorAction SilentlyContinue) {
+                throw "Duplicate discovery risk at $aliasPath"
+            }
         }
         $existing = Get-Item -LiteralPath $linkPath -Force -ErrorAction SilentlyContinue
         if ($existing) {
-            if ($existing.LinkType -eq "Junction" -and $existing.Target -contains $sd.FullName) {
+            if ($existing.LinkType -in @("Junction","SymbolicLink") -and $existing.Target -contains $sd.FullName) {
                 Write-Host "  [KEEP] $linkPath"
                 continue
             }
             throw "Conflict at $linkPath. Preserve and inspect it before linking."
         }
-        if ($DryRun) {
-            Write-Host "  [DRY-RUN] JUNCTION $linkPath -> $($sd.FullName)"
-            continue
-        }
-        New-Item -ItemType Junction -Path $linkPath -Target $sd.FullName | Out-Null
-        Write-Host "  [LINKED] $($sd.Name) -> $($sd.FullName)"
+        [PSCustomObject]@{Base=$destBase; Path=$linkPath; Source=$sd.FullName}
     }
 }
-
-Write-Host "`nDone. Run 'git pull' inside $RepoRoot to update all linked agents."
+foreach ($item in $plan) {
+    if ($DryRun) {
+        Write-Host "  [DRY-RUN] $($item.Path) -> $($item.Source)"
+        continue
+    }
+    if (!(Test-Path -LiteralPath $item.Base)) {
+        New-Item -ItemType Directory -Path $item.Base -Force | Out-Null
+    }
+    New-Item -ItemType Junction -Path $item.Path -Target $item.Source | Out-Null
+    Write-Host "  [LINKED] $($item.Path) -> $($item.Source)"
+}

@@ -111,7 +111,8 @@ def validate_repo() -> int:
                 errors.append(f"{skill_md}: Broken relative link '{target}'.")
 
     expected = {"bilingual-response-routing", "match-my-writing-style", "first-principles-reviewer",
-                "ideation-battle", "experiment-runner", "documentary", "bestpaper-writing"}
+                "ideation-battle", "experiment-runner", "documentary", "bestpaper-writing",
+                "agent-prompt", "project-markdown"}
     if expected != set(seen_names):
         errors.append(f"Unexpected or missing skills: {expected ^ set(seen_names)}")
     policy = REPO_ROOT / "shared/templates/AGENTS.md"
@@ -123,7 +124,8 @@ def validate_repo() -> int:
         "evaluation": ("image-compression", "neural-video-coding", "frequency-representation",
                        "generative-modelling", "domain-transfer"),
         "templates": ("AGENTS", "checkpoint", "experiment_decisions", "research_decision",
-                      "research_knowledge", "paper_blueprint"),
+                      "research_knowledge", "paper_blueprint", "implementation_plan", "task",
+                      "experiment_report", "handoff"),
     }.items():
         for name in names:
             path = REPO_ROOT / "shared" / folder / (name + ".md")

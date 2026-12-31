@@ -27,8 +27,9 @@ esac
 
 target_path() {
   case "$1" in
-    codex) echo "$HOME/.codex/skills" ;;
-    antigravity) echo "$HOME/.gemini/config/skills" ;;
+    codex) echo "${CODEX_HOME:-$HOME/.codex}/skills" ;;
+    antigravity) echo "${ANTIGRAVITY_CONFIG_HOME:-$HOME/.gemini/config}/skills" ;;
+    gemini) echo "$HOME/.gemini/skills" ;;
     agents) echo "$HOME/.agents/skills" ;;
     *) echo "" ;;
   esac
@@ -50,43 +51,51 @@ done
 if [[ "$PROFILE" != minimal ]]; then
   SKILL_DIRS+=("$SKILLS_ROOT/bestpaper-writing")
 fi
-if [[ " ${TARGETS[*]} " == *" codex "* && " ${TARGETS[*]} " == *" agents "* ]]; then
-  echo "Choose one Codex discovery root" >&2
+SKILL_DIRS+=("$SKILLS_ROOT/agent-prompt" "$SKILLS_ROOT/project-markdown")
+expected=9
+if [[ "$PROFILE" == minimal ]]; then expected=7; fi
+if [[ ${#SKILL_DIRS[@]} -ne $expected ]]; then
+  echo "Incomplete profile" >&2
+  exit 1
+fi
+if [[ " ${TARGETS[*]} " == *" agents "* && ${#TARGETS[@]} -gt 1 ]]; then
+  echo "Choose a shared agents root or dedicated host roots" >&2
   exit 1
 fi
 echo "Found ${#SKILL_DIRS[@]} skill(s) for profile '$PROFILE'."
 
+# Discover all conflicts before creating any link.
 for t in "${TARGETS[@]}"; do
-  dest_base="$(target_path "$t")"
-  [[ -n "$dest_base" ]] || { echo "Warning: unknown target '$t', skipping."; continue; }
-  echo ""
-  echo "Target: $t -> $dest_base"
-  [[ "$DRY_RUN" -eq 0 ]] && mkdir -p "$dest_base"
+  base="$(target_path "$t")"
+  [[ -n "$base" ]] || { echo "Unknown target $t" >&2; exit 1; }
+  if [[ -e "$base" && ! -d "$base" ]]; then echo "Invalid root $base" >&2; exit 1; fi
   for sd in "${SKILL_DIRS[@]}"; do
+    [[ -f "$sd/SKILL.md" ]] || { echo "Missing SKILL.md in $sd" >&2; exit 1; }
     name="$(basename "$sd")"
-    link_path="$dest_base/$name"
-    if [[ "$t" == codex || "$t" == agents ]]; then
-      other=agents
-      if [[ "$t" == agents ]]; then other=codex; fi
+    aliases=(agents)
+    if [[ "$t" == agents ]]; then aliases=(codex gemini antigravity); fi
+    for other in "${aliases[@]}"; do
       alt="$(target_path "$other")/$name"
       if [[ -e "$alt" || -L "$alt" ]]; then echo "Duplicate discovery risk at $alt" >&2; exit 1; fi
-    fi
-    if [[ -L "$link_path" && "$link_path" -ef "$sd" ]]; then
-      echo "  [KEEP] $link_path"
-      continue
-    fi
-    if [[ -L "$link_path" || -e "$link_path" ]]; then
-      echo "Conflict at $link_path. Existing content preserved." >&2
-      exit 1
-    fi
-    if [[ "$DRY_RUN" -eq 1 ]]; then
-      echo "  [DRY-RUN] LN -S $link_path -> $sd"
-      continue
-    fi
-    ln -s "$sd" "$link_path"
-    echo "  [LINKED] $name -> $sd"
+    done
+    link="$base/$name"
+    if [[ -L "$link" && "$link" -ef "$sd" ]]; then continue; fi
+    if [[ -L "$link" || -e "$link" ]]; then echo "Conflict at $link" >&2; exit 1; fi
   done
 done
 
-echo ""
-echo "Done. Run 'git pull' inside $REPO_ROOT to update all linked agents."
+for t in "${TARGETS[@]}"; do
+  base="$(target_path "$t")"
+  if [[ "$DRY_RUN" -eq 0 ]]; then mkdir -p "$base"; fi
+  for sd in "${SKILL_DIRS[@]}"; do
+    link="$base/$(basename "$sd")"
+    if [[ -L "$link" && "$link" -ef "$sd" ]]; then
+      echo "  [KEEP] $link"
+    elif [[ "$DRY_RUN" -eq 1 ]]; then
+      echo "  [DRY-RUN] $link -> $sd"
+    else
+      ln -s "$sd" "$link"
+      echo "  [LINKED] $link -> $sd"
+    fi
+  done
+done

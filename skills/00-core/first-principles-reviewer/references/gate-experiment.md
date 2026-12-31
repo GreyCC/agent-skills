@@ -1,27 +1,11 @@
-# Gate: Engineering & Experiments (`02-experiment-runner`)
+# G1 engineering review
 
-Run after writing `implementation_plan.md` and **before** implementing major modules or launching expensive training/benchmark runs.
+Review the versioned plan before major coding and before expensive evaluation. Use the existing Fast-Pass for genuinely minor work. A change to the scientific objective, data, evaluator, protocol, compute ceiling or comparability requires a new review.
 
-## Checklist
+1. **Intent and architecture.** Map the original question to the working baseline, smallest intervention, preserved conditions, actual code paths and observable tests. Check the first input through the output, units, assumptions, inference information, hidden state, costs and simpler controls. A changed objective must be explicit.
+2. **Layout and integration.** Respect working package conventions. Prefer simple entry points and configuration-driven variants. Require a reason for added complexity. Check exclusive file ownership, cross-module interfaces, merged configuration, regression controls and rollback. Folder depth by itself is not a scientific failure.
+3. **Discriminating tests.** Choose applicable checks from experiment-runner's testing guide. Require an independent oracle or failure control where possible, bounded smoke test and a way to detect silent bypass. For training check shapes, finite gradients, small-sample learning where meaningful and memory. For other domains require an appropriate correctness check. A passing smoke test cannot prove a mechanism.
+4. **Evaluation.** Confirm the comparison, split by independent source unit, leakage protection, matched budgets or convergence, rates where applicable, evaluator compatibility, uncertainty and controls. Check frozen criteria for success, failure, stopping and inconclusive results. Require only diagnostics appropriate to the domain. Check the source of thresholds.
+5. **Execution.** Identify who may implement, run, monitor or recover. Check actual remaining resources and, where needed, single scheduler ownership, job, lease and live status. A plan may be ready for coding while execution remains blocked. No approval transfers to a different plan or resource. Preserve raw inputs, logs, failed attempts and applicable manifests.
 
-1. **Flat Codespace Compliance**
-   - Are all runnable entrypoints (`main.py`, `train.py` / `trainer.py`, `validate.py`, `demo.py`, `eval.py`) placed directly at the repository root?
-   - Are folders capped at **maximum 1 subfolder level** (no `src/engine/runners/` or 2+ nested directories)?
-   - Are variants controlled via `configs/` flags instead of duplicated scripts?
-2. **Experimental Fairness & Leakage**
-   - Are dataset splits strictly separated by source image, video, or scene (zero patch/clip leakage)?
-   - Do baselines and proposed models share matched data, compute/parameter/step budgets, crop/color rules, and metric implementations?
-   - Is the held-out test set protected from hyperparameter tuning?
-3. **Fail-Fast Smoke Test Gate**
-   - Does the plan mandate a short smoke test (forward/backward shape check, finite gradients, NaN guard, VRAM check, 1-to-4 sample overfit sanity check) before full training?
-   - Are resume checkpoints, seeds, and exact CLI commands logged?
-4. **Honest Evidence & Resource Envelope**
-   - Are local vs. remote resource limits respected (no unapproved paid compute)?
-   - Will outputs be saved as structured JSON/CSV metrics + visual PNG grids for downstream reporting?
-
-## Output Format
-
-- **Verdict**: `GO` | `REVISE` | `STOP`
-- **Layout Check**: `PASS` or exact offending nested path(s).
-- **Blocking Issues** (if any): Concrete flaw + required plan edit before coding or GPU launch.
-- **Required Smoke-Test Gate**: Exact verification command/criterion.
+Return exactly one GO, REVISE or STOP for the requested scope. State plan/version, reviewer, allowed scope, layout and integration finding, required test command or operational criterion, exact blockers and minimum repairs. Separate unapproved phases explicitly. Before folding parallel work together verify the integrated interface and combined checks. A reviewer cannot launch the work reviewed.

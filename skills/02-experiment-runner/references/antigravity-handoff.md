@@ -1,28 +1,9 @@
-# Antigravity & Remote Agent Handoff Prompt Spec
+# Local or remote experiment assignment
 
-Use when generating an execution-ready prompt for **Google Antigravity**, Cline, Roo Code, or Codex running on a local or remote Linux GPU machine.
+Use the agent-prompt skill and shared/templates/handoff.md for a copy-ready request. Keep the recipient independent of this library and the sender's chat. Include the relevant constraints inline. If the user asks only for a prompt, do not send it, launch or write extra files.
 
-## Required Prompt Structure
-
-1. **Role, Goal & Workspace Context**:
-   - State the concrete engineering objective and explicit paths block (with clear placeholders only if unknown).
-   - Instruct the agent to inspect the existing workspace and hardware (GPU/VRAM) first.
-2. **Plan-First & Reviewer Gate**:
-   - Require `implementation_plan.md` and live checklist `task.md` before major edits or long runs.
-   - Instruct the agent to verify flat layout compliance and experimental fairness (`gate-experiment.md`) before executing.
-3. **Flat Codespace Mandate**:
-   - Embed the core rules from `flat-codespace-spec.md`: top-level `main.py` / `trainer.py` / `validate.py` / `demo.py`, **max 1 subfolder level**, config-driven variants.
-4. **Fail-Fast Smoke-Test Gate**:
-   - Require a quick smoke test (e.g., 5–10 steps forward/backward, tensor shape checks, finite gradients, NaN guard, VRAM profiling) in the terminal before full training.
-   - Hard stop and diagnose if any check fails; never cascade bad runs.
-5. **Required Deliverables & Artifacts**:
-   - Structured metrics (`outputs/*.json` or `*.csv`).
-   - Side-by-side visual verification grids (`outputs/*.png`) from real inputs.
-   - Final `experiment_report.md` and Walkthrough artifact with exact CLI commands, trade-offs, hardware stats, and Go/No-Go recommendation.
-
-## Gotchas
-
-- Never write vague conversational prompts. Always give explicit file names, CLI commands, and pass/fail acceptance criteria.
-- For ML / video coding / restoration tasks, require real end-to-end measurements (e.g., real bitstream byte counts, matched compute/parameter budgets, hardware VRAM/FPS) rather than proxy estimates alone.
-
-Include the frozen plan ID, independent GO, config digest, baseline, split manifest, seeds, revision, evidence paths and experiment_decisions.md. Name one scheduler across machines. Require lease and live-job checks, time and VRAM limits, a stop rule and a log handback. Leave GPU execution blocked if approval, smoke success or resource ownership is missing.
+- Identify mode, host, project root, exact revision or transferred manifest, plan, requirement, stage, output ownership and verified current state. Translate host paths and shell syntax. Preserve the working project layout and baseline.
+- Specify allowed edits, expected input and output contracts, independent G1 status and the smallest fail-fast test with exact verified commands where available. Unknown commands need a discovery step. Explicitly hold dependent execution until verified.
+- For a run name the split, evaluator, saved transform, checkpoint, resolved config digest, seeds, fair comparator and primary measurement. Include actual end-to-end measurements where required by the domain. For non-learning work use relevant numerical or system checks.
+- Distinguish approval of the plan, owner permission, successful bounded tests and the named scheduler's live allocation. List time and memory ceilings, spent budget, lease and stop conditions. For structured transfers verify the run packet with scripts/preflight.py as described in shared/evidence.md. Record any missing prerequisites. If blocked, return the blocker and any authorised preparatory work. No job or second queue.
+- Require a return with actual commands, exit status, versions, changes, run IDs, resource use, adverse outcomes, logs, evidence paths and the next permitted action. Update experiment_decisions.md through its owner and let CTRL update checkpoint.md. Include a campaign report only if relevant. Choose traces, grids, tables or other diagnostics to suit the question.

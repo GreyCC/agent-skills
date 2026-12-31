@@ -30,7 +30,7 @@ For G1 use the applicable planning gate above and the frozen criteria in shared/
 
 Return exactly one verdict:
 
-- **`GO`**: No blocking flaws. Proceed immediately to execution.
+- **`GO`**: No blocking flaws in the specified review scope. Return the verdict to the owner. Separate execution permission and live checks still apply.
 - **`REVISE`**: Specific fixable flaws found. List concrete corrections required before execution.
 - **`STOP`**: Fundamental contradiction, invalid assumption, or missing prerequisite. Pause and escalate to the user.
 
